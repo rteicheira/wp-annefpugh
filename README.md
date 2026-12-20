@@ -4,6 +4,11 @@ A warm, accessible WordPress theme for a single-provider therapy practice. You s
 
 [![CodeQL](https://github.com/rteicheira/wp-annefpugh/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/rteicheira/wp-annefpugh/actions/workflows/github-code-scanning/codeql) [![PHPMD](https://github.com/rteicheira/wp-annefpugh/actions/workflows/phpmd.yml/badge.svg)](https://github.com/rteicheira/wp-annefpugh/actions/workflows/phpmd.yml)
 
+## Requirements
+
+- WordPress 6.2 or later. Tested up to WordPress 7.2.
+- PHP 7.4 or later. Runs on PHP 8.3 on the dev site; the code passes a syntax check on PHP 7.4 through 8.6.
+
 ## Site structure (5 pages + legal)
 
 | Page | Template | Purpose |
@@ -18,7 +23,8 @@ A warm, accessible WordPress theme for a single-provider therapy practice. You s
 ## File layout
 
 ```text
-style.css                     Theme header
+style.css                     Theme header (version, requirements, Tested up to)
+LICENSE                       GPL v3
 functions.php                 Loads inc/*
 header.php / footer.php       Site shell (skip link, crisis bar, nav / crisis notice, practice info, links)
 front-page.php                Homepage (template parts only, no post loop)
@@ -30,7 +36,7 @@ inc/
   template-functions.php      Defaults, annefpugh_mod(), contrast helpers, client IP, asset versions
   setup.php                   Theme supports, image sizes, menus, assets
   disable-comments.php        Turns comments off site-wide (forms, REST, XML-RPC, feeds, admin)
-  hardening.php               XML-RPC off, usernames kept private, no blog archives/search/feeds
+  hardening.php               XML-RPC and application passwords off, usernames kept private, no blog archives/search/feeds
   post-types.php              "Service" post type
   customizer.php              Customizer settings (design, homepage wording, page links)
   admin-practice-info.php     "Practice Info" admin screen, Dashboard box, toolbar link
@@ -46,11 +52,13 @@ template-parts/
   contact-form.php            Shared form markup (full + quick variants)
   home/                       hero, about, services, practice-info, cta
   content/                    page, service-card, none
-assets/css/main.css           All styles
-assets/js/                    navigation, call-back toggle, reCAPTCHA, admin screens
+assets/css/main.css           All front-end styles
+assets/css/admin.css          Practice Info screen, Dashboard box, Change Order screen
+assets/js/                    navigation, call-back toggle, homepage bio "Continue reading", service overlays,
+                              Turnstile/reCAPTCHA loader, admin screens
 languages/annefpugh.pot       Translation template (regenerate: wp i18n make-pot . languages/annefpugh.pot)
 screenshot.png                Appearance → Themes thumbnail
-audits/                       Code reviews — never deployed (see deployafp.sh)
+audits/                       Code reviews: not in git and never deployed (the deploy script excludes it)
 ```
 
 ## Setup
@@ -104,10 +112,10 @@ audits/                       Code reviews — never deployed (see deployafp.sh)
 - All crisis wording is editable under Customize → Practice Theme Options → Crisis & Safety: the top bar, the footer heading, the footer resources (one per line; may include HTML links like `<a href="https://988lifeline.org">988lifeline.org</a>` plus bold/italics, and everything else is stripped), the footer note, and the contact form's safety note. Phone numbers typed there (988, 911, 741741, or full numbers like (555) 123-4567) become tap-to-call or tap-to-text links automatically. A field left blank shows the default wording, so crisis information can't be emptied out by accident.
 - Two forms share one template (`template-parts/contact-form.php`) and one handler: the full form on the Contact page (name, email, optional phone, message), and a short call-back form in the homepage/Services "Ready to take the first step?" section (name, phone, what they're looking for). That section's button text and an optional **Call-back button link** are under Customize → Homepage: Sections. If a link is set (e.g. an online booking page), the button opens it in a new tab instead of showing the form. Both send to the email under **Practice Info**, falling back to the site admin email if none is set.
 - **Spam protection**, always on:
-  - **Honeypot:** a hidden field that only bots fill in.
+  - **Honeypot:** a hidden field that only bots fill in. A value sent as a list instead of text counts as filled in.
   - **Signed timestamp in each form:** rejects anything submitted faster than a person can type. Unlike a WordPress nonce it never expires, so forms keep working on cached pages.
   - **Rate limit:** 5 messages per visitor per 10 minutes.
-  - **Link check:** a message with more than 2 links is delivered with **[Possible spam]** at the start of the subject and a warning not to click the links. Messages are never dropped for this.
+  - **Link check:** a message with more than 2 links is delivered with **[Possible spam]** at the start of the subject and a warning not to click the links. Messages are never dropped for this. To change the limit, use the `annefpugh_max_links` filter.
   - **Behind Cloudflare:** add `add_filter( 'annefpugh_trust_cloudflare_ip', '__return_true' );` so the limit uses the real visitor IP. Without it, the `CF-Connecting-IP` header is ignored, because anyone can fake it when the site isn't behind Cloudflare.
 - **Cloudflare Turnstile or Google reCAPTCHA** (optional), under **Settings → Spam Protection**. The layout and wording match the russteicheira theme.
   - **Protect:** *Comment boxes* (comments are off on this site; this applies if they're turned back on), *Contact forms* (the Contact page and "Request a call back"), and *Log in, password reset, and registration* (also covers the password form on password-protected pages).
@@ -116,7 +124,7 @@ audits/                       Code reviews — never deployed (see deployafp.sh)
   - **Loading:** the provider's script only loads on pages with a protected form, and (except reCAPTCHA v2) only once a visitor starts filling it in.
   - **Comments** (if they're ever switched back on): a comment sent without completing the check is refused, because that's what spam bots do. Only a provider outage lets a comment through, held for moderation.
   - **Contact messages are never lost.** If the visitor's browser blocks the check, or the provider can't be reached, the message is delivered with **[Unverified]** at the start of the subject. Only messages the provider positively flags are rejected.
-  - **Login is stricter.** A login or password reset without a completed check is refused, so bots can't skip it. Only an unreachable provider lets a login through, so an outage can't lock you out. Application-password logins aren't affected. XML-RPC is switched off entirely (see *Hardening* below), so it can't be used to get around the check.
+  - **Login is stricter.** A login or password reset without a completed check is refused, so bots can't skip it. Only an unreachable provider lets a login through, so an outage can't lock you out. XML-RPC and application passwords are switched off entirely (see *Hardening* below), so neither can be used to get around the check.
   - **Test first:** after saving, open the login page in a private window and make sure you can still log in.
   - **Locked out?** Add `define( 'ANNEFPUGH_SPAM_PROTECTION_OFF', true );` to `wp-config.php`, log in, fix the settings, then remove the line. While it's set, the settings page shows a warning that protection is switched off.
   - Both services receive visitor data, so mention the one you use in the Privacy Policy.
@@ -145,7 +153,7 @@ audits/                       Code reviews — never deployed (see deployafp.sh)
 - **Adding a form later:** every new public form must use `inc/form-guard.php`. Print `annefpugh_form_guard_fields( 'my-form' )` inside it and `annefpugh_captcha_field_html( 'contact' )` before the submit button. Call `annefpugh_form_guard_check( 'my-form' )` first in its handler, then `annefpugh_form_guard_record( 'my-form' )` once accepted. The steps are also in the file's header.
 - Field lengths are enforced on the server, and failed emails are logged to the PHP error log.
 - The contact forms ask visitors not to send sensitive health details. It sends via `wp_mail()` and stores nothing in the database. It's not a HIPAA-compliant intake — use a proper client portal for that.
-- No external fonts or scripts are loaded, so visitors' data isn't sent to third parties.
+- No external fonts or scripts are loaded, so visitors' data isn't sent to third parties. The one exception is Turnstile or reCAPTCHA, if you turn it on (see above).
 - **Comments are off everywhere** (`inc/disable-comments.php`):
   - closed on all content, with new content defaulting to closed
   - comment form handler, REST API comment routes, XML-RPC pingbacks and comment methods, and the `X-Pingback` header all removed
@@ -156,6 +164,7 @@ audits/                       Code reviews — never deployed (see deployafp.sh)
   Saved WordPress settings aren't changed, so switching themes restores the defaults.
 - **Hardening** (`inc/hardening.php`):
   - **XML-RPC is off.** `xmlrpc.php` answers with 403, and no methods are available, so bots can't use it to guess passwords around the login check. Nothing on this site uses it: the block editor uses the REST API. If a service ever needs XML-RPC (e.g. the Jetpack app), it will stop working until this is removed.
+  - **Application passwords are off.** They let apps sign in through the REST API with a separate password that skips the Turnstile/reCAPTCHA login check, and nothing on this site uses them. The Application Passwords section disappears from user profiles. To turn them back on for an app, remove the `wp_is_application_passwords_available` line in `inc/hardening.php`.
   - **Your username stays private:**
     - the REST user list (`/wp-json/wp/v2/users`) is only available when logged in
     - `?author=1` and `/author/…` pages return 404
@@ -163,4 +172,4 @@ audits/                       Code reviews — never deployed (see deployafp.sh)
     - there's no users sitemap
     - the login page says "username, email address, or password is incorrect" without saying which
     - the "Lost your password?" form shows the same "Check your email" page whether or not the account exists (an email is only sent for a real one)
-  - **No blog pages:** search results and author, category, tag and date archives return a proper 404, and `/feed/` redirects to the homepage. A no-blog site has nothing to show there.
+  - **No blog pages:** search results and author, category, tag and date archives return a proper 404, and `/feed/` redirects to the homepage. A no-blog site has nothing to show there. WordPress 7.2's `/random/` address (which jumps to a random post) also returns 404, because there are no posts.
