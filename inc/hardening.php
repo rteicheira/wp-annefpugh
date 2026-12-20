@@ -5,6 +5,9 @@
  * - XML-RPC is switched off entirely. It isn't used (no pingbacks, apps, or
  *   Jetpack), and its login methods would let bots guess passwords around the
  *   Turnstile/reCAPTCHA login check (Settings → Spam Protection).
+ * - Application passwords are switched off. They let apps sign in through
+ *   the REST API with a separate password that skips the Turnstile/reCAPTCHA
+ *   login check, and nothing on this site uses them.
  * - Usernames aren't published: no REST user list for visitors, no author
  *   archives or ?author= redirects, no author links in oEmbed data, no users
  *   sitemap, and neither the login page nor the lost-password form says
@@ -34,6 +37,12 @@ function annefpugh_block_xmlrpc_requests() {
 	}
 }
 add_action( 'init', 'annefpugh_block_xmlrpc_requests', 0 );
+
+
+// ── APPLICATION PASSWORDS: OFF ────────────────────────────────
+// Removes the Application Passwords section from user profiles and refuses
+// sign-ins that use one. Return true here to turn them back on for an app.
+add_filter( 'wp_is_application_passwords_available', '__return_false' );
 
 
 // ── USERNAMES STAY PRIVATE ────────────────────────────────────
