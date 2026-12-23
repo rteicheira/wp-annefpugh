@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ANNEFPUGH_VERSION', '1.1.0' );
+define( 'ANNEFPUGH_VERSION', wp_get_theme( get_template() )->get( 'Version' ) ); // From style.css, so the two can't drift.
 
 // Hardening + spam protection, shared unchanged across themes (inc/site-guard/README.md).
 require_once get_template_directory() . '/inc/site-guard/site-guard.php';
