@@ -29,22 +29,20 @@ functions.php                 Loads inc/*
 header.php / footer.php       Site shell (skip link, crisis bar, nav / crisis notice, practice info, links)
 front-page.php                Homepage (template parts only, no post loop)
 page.php / index.php / 404.php
+search.php                    Search results (page header, search box, results as cards)
 page-templates/
   template-services.php       "Services" page template
   template-contact.php        "Contact" page template
 inc/
-  template-functions.php      Defaults, annefpugh_mod(), contrast helpers, client IP, asset versions
+  template-functions.php      Defaults, annefpugh_mod(), contrast helpers, asset versions
   setup.php                   Theme supports, image sizes, menus, assets
-  disable-comments.php        Turns comments off site-wide (forms, REST, XML-RPC, feeds, admin)
-  hardening.php               XML-RPC and application passwords off, usernames kept private, no blog archives/search/feeds
   post-types.php              "Service" post type
   customizer.php              Customizer settings (design, homepage wording, page links)
   admin-practice-info.php     "Practice Info" admin screen, Dashboard box, toolbar link
   admin-service-order.php     Services → Change Order (drag-and-drop + Move up/down)
-  spam-protection.php         Settings → Spam Protection (Turnstile / reCAPTCHA: forms, login, comments)
   custom-css.php              Customizer colors → contrast-checked CSS custom properties
-  form-guard.php              Anti-spam for every public form (honeypot, timestamp, rate limits, link check, page passwords, password reset, no sign-ups)
-  contact-form.php            Contact form handler (uses form-guard.php; sends with wp_mail)
+  contact-form.php            Contact form handler (uses Site Guard's form guard; sends with wp_mail)
+  site-guard/                 Site Guard: hardening + spam protection, identical in every theme (see "Site Guard" below; don't edit here)
   schema.php                  MedicalBusiness JSON-LD (skipped if an SEO plugin is active)
 template-parts/
   crisis-bar.php              Optional 988/911 bar above the header
@@ -111,65 +109,29 @@ audits/                       Code reviews: not in git and never deployed (the d
 - An optional slim 988/911 bar can be shown above the header (on by default).
 - All crisis wording is editable under Customize → Practice Theme Options → Crisis & Safety: the top bar, the footer heading, the footer resources (one per line; may include HTML links like `<a href="https://988lifeline.org">988lifeline.org</a>` plus bold/italics, and everything else is stripped), the footer note, and the contact form's safety note. Phone numbers typed there (988, 911, 741741, or full numbers like (555) 123-4567) become tap-to-call or tap-to-text links automatically. A field left blank shows the default wording, so crisis information can't be emptied out by accident.
 - Two forms share one template (`template-parts/contact-form.php`) and one handler: the full form on the Contact page (name, email, optional phone, message), and a short call-back form in the homepage/Services "Ready to take the first step?" section (name, phone, what they're looking for). That section's button text and an optional **Call-back button link** are under Customize → Homepage: Sections. If a link is set (e.g. an online booking page), the button opens it in a new tab instead of showing the form. Both send to the email under **Practice Info**, falling back to the site admin email if none is set.
-- **Spam protection**, always on:
-  - **Honeypot:** a hidden field that only bots fill in. A value sent as a list instead of text counts as filled in.
-  - **Signed timestamp in each form:** rejects anything submitted faster than a person can type. Unlike a WordPress nonce it never expires, so forms keep working on cached pages.
-  - **Rate limit:** 5 messages per visitor per 10 minutes.
-  - **Link check:** a message with more than 2 links is delivered with **[Possible spam]** at the start of the subject and a warning not to click the links. Messages are never dropped for this. To change the limit, use the `annefpugh_max_links` filter.
-  - **Behind Cloudflare:** add `add_filter( 'annefpugh_trust_cloudflare_ip', '__return_true' );` so the limit uses the real visitor IP. Without it, the `CF-Connecting-IP` header is ignored, because anyone can fake it when the site isn't behind Cloudflare.
-- **Cloudflare Turnstile or Google reCAPTCHA** (optional), under **Settings → Spam Protection**. The layout and wording match the russteicheira theme.
-  - **Protect:** *Comment boxes* (comments are off on this site; this applies if they're turned back on), *Contact forms* (the Contact page and "Request a call back"), and *Log in, password reset, and registration* (also covers the password form on password-protected pages).
-  - **Provider:** Turnstile (recommended) or reCAPTCHA v3 (invisible) / v2 (checkbox). Each keeps its own keys, so you can switch back and forth. Secrets are never shown again after saving.
-  - **Checks:** a strictness score for reCAPTCHA v3; tokens must be issued for this site's domain (override with the `annefpugh_captcha_hostname` filter) and for the same form.
-  - **Loading:** the provider's script only loads on pages with a protected form, and (except reCAPTCHA v2) only once a visitor starts filling it in.
-  - **Comments** (if they're ever switched back on): a comment sent without completing the check is refused, because that's what spam bots do. Only a provider outage lets a comment through, held for moderation.
-  - **Contact messages are never lost.** If the visitor's browser blocks the check, or the provider can't be reached, the message is delivered with **[Unverified]** at the start of the subject. Only messages the provider positively flags are rejected.
-  - **Login is stricter.** A login or password reset without a completed check is refused, so bots can't skip it. Only an unreachable provider lets a login through, so an outage can't lock you out. XML-RPC and application passwords are switched off entirely (see *Hardening* below), so neither can be used to get around the check.
-  - **Test first:** after saving, open the login page in a private window and make sure you can still log in.
-  - **Locked out?** Add `define( 'ANNEFPUGH_SPAM_PROTECTION_OFF', true );` to `wp-config.php`, log in, fix the settings, then remove the line. While it's set, the settings page shows a warning that protection is switched off.
-  - Both services receive visitor data, so mention the one you use in the Privacy Policy.
-- **Other public forms** (`inc/form-guard.php`):
-  - **Password-protected pages:** the page-password form gets the honeypot, signed timestamp, and the log-in Turnstile/reCAPTCHA check, plus a limit of 10 attempts per visitor per 10 minutes, so page passwords can't be guessed.
-  - **Password reset:** at most 5 "Lost your password?" requests per visitor per hour, even with Turnstile/reCAPTCHA off, so nobody can flood your inbox with reset emails.
-  - **Registration is always off.** The site has no member accounts, so "Anyone can register" is forced off and no spam accounts can be created.
-  - **Search** is switched off (see *Hardening*), and **comments, pingbacks, and trackbacks** are closed (see above).
-  - **If comments are ever switched back on:** the comment form gets the same honeypot, timestamp, and limit (5 per visitor per 10 minutes). Comments are also text only, with no website URL:
-    - **Bots refused:** a submission that sends a website URL is refused (only a bot can fill a field the form doesn't have).
-    - **No website shown:** no website is stored or shown.
-    - **Plain text:** all HTML is stripped on save and on display, and typed web addresses aren't turned into links.
-    - **Moderation:** a logged-out comment containing a web address waits for approval.
-- **With Wordfence active,** the theme leaves log-in security to Wordfence. Wordfence covers log in, password reset and registration with brute-force limits, its own captcha and 2FA.
-  - **Turned off:**
-    - the log-in, password-reset and registration Turnstile/reCAPTCHA check
-    - the password-reset rate limit
-    - the page-password guard
-  - **Still on:**
-    - the contact-form guard (honeypot, timestamp, rate limit, link check, and Turnstile/reCAPTCHA), because Wordfence doesn't protect theme forms
-    - forced-off registration
-    - everything under *Hardening*
-  - **Settings screen:** Settings → Spam Protection shows a notice while this is in effect.
-  - **Active, not just installed:** an installed but deactivated Wordfence protects nothing, so the theme's own checks stay on.
-  - **Keeping the theme's checks anyway:** add `add_filter( 'annefpugh_defer_to_wordfence', '__return_false' );`.
-- **Adding a form later:** every new public form must use `inc/form-guard.php`. Print `annefpugh_form_guard_fields( 'my-form' )` inside it and `annefpugh_captcha_field_html( 'contact' )` before the submit button. Call `annefpugh_form_guard_check( 'my-form' )` first in its handler, then `annefpugh_form_guard_record( 'my-form' )` once accepted. The steps are also in the file's header.
+- **Spam protection and hardening come from Site Guard** (`inc/site-guard/`, see *Site Guard* below): both forms get a honeypot, a signed timestamp, a rate limit (5 per visitor per 10 minutes) and a link check (more than 2 links: delivered with **[Possible spam]** in the subject). Optional Cloudflare Turnstile or Google reCAPTCHA is under **Settings → Spam Protection**; if the check can't run, the message is still delivered with **[Unverified]** in the subject.
 - Field lengths are enforced on the server, and failed emails are logged to the PHP error log.
 - The contact forms ask visitors not to send sensitive health details. It sends via `wp_mail()` and stores nothing in the database. It's not a HIPAA-compliant intake — use a proper client portal for that.
 - No external fonts or scripts are loaded, so visitors' data isn't sent to third parties. The one exception is Turnstile or reCAPTCHA, if you turn it on (see above).
-- **Comments are off everywhere** (`inc/disable-comments.php`):
-  - closed on all content, with new content defaulting to closed
-  - comment form handler, REST API comment routes, XML-RPC pingbacks and comment methods, and the `X-Pingback` header all removed
-  - comment feeds redirect home
-  - Recent Comments widget removed
-  - Comments and Settings → Discussion screens hidden, and their direct URLs redirect to the Dashboard
+- **Comments are off everywhere**, and pingbacks and trackbacks too (Site Guard). Logged-in users keep the REST route the block editor's Notes use.
+- WordPress 7.2's `/random/` address (which jumps to a random post) returns 404, because there are no posts.
 
-  Saved WordPress settings aren't changed, so switching themes restores the defaults.
-- **Hardening** (`inc/hardening.php`):
-  - **XML-RPC is off.** `xmlrpc.php` answers with 403, and no methods are available, so bots can't use it to guess passwords around the login check. Nothing on this site uses it: the block editor uses the REST API. If a service ever needs XML-RPC (e.g. the Jetpack app), it will stop working until this is removed.
-  - **Application passwords are off.** They let apps sign in through the REST API with a separate password that skips the Turnstile/reCAPTCHA login check, and nothing on this site uses them. The Application Passwords section disappears from user profiles. To turn them back on for an app, remove the `wp_is_application_passwords_available` line in `inc/hardening.php`.
-  - **Your username stays private:**
-    - the REST user list (`/wp-json/wp/v2/users`) is only available when logged in
-    - `?author=1` and `/author/…` pages return 404
-    - oEmbed data has no author
-    - there's no users sitemap
-    - the login page says "username, email address, or password is incorrect" without saying which
-    - the "Lost your password?" form shows the same "Check your email" page whether or not the account exists (an email is only sent for a real one)
-  - **No blog pages:** search results and author, category, tag and date archives return a proper 404, and `/feed/` redirects to the homepage. A no-blog site has nothing to show there. WordPress 7.2's `/random/` address (which jumps to a random post) also returns 404, because there are no posts.
+## Site Guard
+
+`inc/site-guard/` is shared, unchanged, with the other themes; its own [README](inc/site-guard/README.md) documents everything it does. **Don't edit those files here:** change them once and copy the folder to every theme. This theme's settings are in `functions.php`:
+
+```php
+add_theme_support( 'site-guard', array(
+	'blog'          => false,                       // category/tag/date archives 404, feeds → home
+	'comments'      => false,                       // comments closed everywhere
+	'legacy_option' => 'annefpugh_spam_protection', // keys saved before Site Guard are copied over once
+) );
+```
+
+- **Spam protection** on both contact forms, the login and password-reset forms, and page passwords. Locked out? Add `define( 'SITE_GUARD_SPAM_PROTECTION_OFF', true );` to `wp-config.php`.
+- **Hardening:** XML-RPC off, pingbacks and trackbacks off, application passwords off, usernames private (author pages 404), security headers (X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS on HTTPS), no WordPress version in the page.
+- **Site search** is on: **Settings → Reading → Site search**. Results use `search.php`. Turning it off makes searches 404 and hides search boxes.
+- **Behind Cloudflare,** the visitor's real IP is detected automatically for rate limits.
+- **With Wordfence active,** log-in security is left to Wordfence; the contact forms stay protected.
+- **Adding a form:** follow "Adding a form" in the Site Guard README.
+- **The honeypot and captcha styles** are in `assets/css/main.css` (`.site-guard-hp`, `.site-guard-captcha`).

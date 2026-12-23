@@ -373,22 +373,6 @@ function annefpugh_accessible_color( $color, array $backgrounds, $ratio = 4.5 ) 
 }
 
 /**
- * Visitor IP for rate limiting. Uses Cloudflare's CF-Connecting-IP only
- * when the site opts in (the header is spoofable when not behind Cloudflare):
- * add_filter( 'annefpugh_trust_cloudflare_ip', '__return_true' );
- */
-function annefpugh_client_ip() {
-	if ( apply_filters( 'annefpugh_trust_cloudflare_ip', false ) && ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
-		$cf_ip = filter_var( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ), FILTER_VALIDATE_IP ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- validated by filter_var.
-		if ( $cf_ip ) {
-			return $cf_ip;
-		}
-	}
-	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? filter_var( wp_unslash( $_SERVER['REMOTE_ADDR'] ), FILTER_VALIDATE_IP ) : false; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- validated by filter_var.
-	return $ip ? $ip : '0.0.0.0';
-}
-
-/**
  * Cache-busting version for a theme asset: its modification time, so
  * browsers always pick up changes without bumping a version by hand.
  */

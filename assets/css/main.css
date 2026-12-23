@@ -1157,7 +1157,7 @@ html:has(.service-dialog[open]) {
 	font: inherit;
 }
 
-.form-field--hp {
+.site-guard-hp {
 	position: absolute;
 	left: -9999px;
 }
@@ -1171,17 +1171,17 @@ html:has(.service-dialog[open]) {
 	margin: 0;
 }
 
-/* Spam protection (inc/spam-protection.php): Turnstile/reCAPTCHA widget slot,
+/* Spam protection (inc/site-guard/spam-protection.php): Turnstile/reCAPTCHA widget slot,
    "complete the check" message, and Google's required attribution. */
-.afp-captcha {
+.site-guard-captcha {
 	display: contents;
 }
 
-.afp-captcha__widget:empty {
+.site-guard-captcha__widget:empty {
 	display: none;
 }
 
-.afp-captcha__msg {
+.site-guard-captcha__msg {
 	margin: 0;
 	padding: 0.6rem 0.85rem;
 	border-left: 4px solid currentColor;
@@ -1193,20 +1193,20 @@ html:has(.service-dialog[open]) {
 	color: #8a1f1f;
 }
 
-.afp-captcha__msg[hidden] {
+.site-guard-captcha__msg[hidden] {
 	display: none;
 }
 
-.afp-captcha__note {
+.site-guard-captcha__note {
 	margin: 0;
 	font-size: 0.8125rem;
 }
 
-.afp-captcha__note a {
+.site-guard-captcha__note a {
 	color: inherit;
 }
 
-/* Google allows hiding the floating v3 badge when .afp-captcha__note is shown instead. */
+/* Google allows hiding the floating v3 badge when .site-guard-captcha__note is shown instead. */
 .grecaptcha-badge {
 	visibility: hidden;
 }
@@ -1365,4 +1365,76 @@ html:has(.service-dialog[open]) {
 		transition: none !important;
 		animation: none !important;
 	}
+}
+
+/* ---- Search results (search.php) ---- */
+
+.search-page {
+	padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.search-again {
+	max-width: 36rem;
+	margin-bottom: 1rem;
+}
+
+.search-form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+}
+
+.search-form label {
+	flex: 1 1 14rem;
+}
+
+.search-form .search-field {
+	width: 100%;
+	min-height: 44px;
+	padding: 0.7rem 0.85rem;
+	border: 1px solid var(--color-field-border);
+	border-radius: 8px;
+	background: #ffffff;
+	color: #1b2a4a;
+	font: inherit;
+}
+
+.search-form .search-submit {
+	min-height: 44px;
+	padding: 0.65rem 1.4rem;
+	border: 2px solid var(--color-primary);
+	border-radius: 999px;
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.search-form .search-submit:hover {
+	filter: brightness(0.9);
+}
+
+.search-count {
+	margin: 0 0 1.5rem;
+}
+
+.search-page .pagination {
+	margin-top: 2rem;
+}
+
+.search-page .nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.search-page .page-numbers {
+	padding: 0.4rem 0.85rem;
+	border-radius: 8px;
+}
+
+.search-page .page-numbers.current {
+	background: var(--color-primary);
+	color: var(--color-on-primary);
 }

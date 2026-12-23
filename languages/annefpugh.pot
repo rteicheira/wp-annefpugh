@@ -2,55 +2,58 @@
 # This file is distributed under the GNU General Public License v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Single Provider Therapy 1.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/annefpugh\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-04T00:42:17+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-23T05:07:40+00:00\n"
+"Project-Id-Version: Single Provider Therapy 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
 "X-Domain: annefpugh\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
-#: style.css
+#: style.css:2
 msgid "Single Provider Therapy"
 msgstr ""
 
 #. Description of the theme
-#: style.css
+#: style.css:6
 msgid "Warm, accessible theme for a single-provider therapy practice. Up to five core pages (Home, About, Services, Fees & FAQ, Contact) plus legal pages. Colors, images, practice details, and services are all editable from the Customizer and dashboard. Includes 988/911 crisis information site-wide."
 msgstr ""
 
 #. Author of the theme
-#: style.css
+#: style.css:4
 msgid "Russ Teicheira"
 msgstr ""
 
-#: footer.php:40
+#: footer.php:43
 msgid "Quick links"
 msgstr ""
 
-#: footer.php:56
+#: footer.php:59
 msgid "Policies"
 msgstr ""
 
-#: header.php:21
+#: footer.php:89
+#: inc/admin-practice-info.php:334
+#: inc/admin-service-order.php:66
+#: template-parts/home/cta.php:38
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: header.php:22
 msgid "Skip to main content"
 msgstr ""
 
-#: header.php:45
+#: header.php:54
 msgid "Menu"
 msgstr ""
 
-#: header.php:48
+#: header.php:57
 msgid "Main"
-msgstr ""
-
-#: header.php:61
-msgid "Get in touch"
 msgstr ""
 
 #: inc/admin-practice-info.php:22
@@ -98,253 +101,261 @@ msgid "Short introduction"
 msgstr ""
 
 #: inc/admin-practice-info.php:46
-msgid "I help adults navigating…"
+msgid "A few welcoming sentences shown next to your photo on the homepage. Press Enter for a new paragraph. You can use bold, italics, links, and lists."
 msgstr ""
 
-#: inc/admin-practice-info.php:47
-msgid "A few welcoming sentences shown next to your photo on the homepage. Leave a blank line between paragraphs."
-msgstr ""
-
-#: inc/admin-practice-info.php:52
+#: inc/admin-practice-info.php:51
 msgid "How clients reach you"
 msgstr ""
 
-#: inc/admin-practice-info.php:53
+#: inc/admin-practice-info.php:52
 msgid "Shown in the header, homepage, contact page, and footer."
 msgstr ""
 
-#: inc/admin-practice-info.php:56
+#: inc/admin-practice-info.php:55
 msgid "Phone number"
 msgstr ""
 
-#: inc/admin-practice-info.php:58
+#: inc/admin-practice-info.php:57
 msgid "(555) 123-4567"
 msgstr ""
 
-#: inc/admin-practice-info.php:59
+#: inc/admin-practice-info.php:58
 msgid "Visitors on a phone can tap it to call."
 msgstr ""
 
-#: inc/admin-practice-info.php:62
+#: inc/admin-practice-info.php:61
 msgid "Email address"
 msgstr ""
 
-#: inc/admin-practice-info.php:64
+#: inc/admin-practice-info.php:63
 msgid "you@yourpractice.com"
 msgstr ""
 
-#: inc/admin-practice-info.php:65
-msgid "Contact form messages are sent here. It's also shown in the footer."
+#: inc/admin-practice-info.php:64
+msgid "Contact form messages are sent here. Unless you hide it below, it's also shown in the footer and on your Contact page."
+msgstr ""
+
+#: inc/admin-practice-info.php:67
+msgid "Email privacy"
+msgstr ""
+
+#: inc/admin-practice-info.php:69
+msgid "Don't show my email address on the website"
 msgstr ""
 
 #: inc/admin-practice-info.php:70
+msgid "Visitors will reach you through the contact forms instead, and you'll still receive their messages at the address above. Hiding it also keeps it away from spammers who collect addresses from websites."
+msgstr ""
+
+#: inc/admin-practice-info.php:75
 #: template-parts/home/practice-info.php:33
 msgid "Location"
 msgstr ""
 
-#: inc/admin-practice-info.php:71
+#: inc/admin-practice-info.php:76
 msgid "Leave these blank if you only see clients by telehealth."
 msgstr ""
 
-#: inc/admin-practice-info.php:74
+#: inc/admin-practice-info.php:79
 msgid "Office address"
 msgstr ""
 
-#: inc/admin-practice-info.php:77
+#: inc/admin-practice-info.php:82
 msgid ""
 "123 Main Street, Suite 200\n"
 "Berkeley, CA 94707"
 msgstr ""
 
-#: inc/admin-practice-info.php:78
+#: inc/admin-practice-info.php:83
 msgid "Put each line of the address on its own line."
 msgstr ""
 
-#: inc/admin-practice-info.php:81
+#: inc/admin-practice-info.php:86
 msgid "Map link"
 msgstr ""
 
-#: inc/admin-practice-info.php:84
+#: inc/admin-practice-info.php:89
 msgid "Find your office in Google Maps, click \"Share\", then \"Copy link\", and paste it here. Adds a \"Get directions\" link."
 msgstr ""
 
-#: inc/admin-practice-info.php:89
+#: inc/admin-practice-info.php:94
 msgid "Sessions, fees & insurance"
 msgstr ""
 
-#: inc/admin-practice-info.php:90
+#: inc/admin-practice-info.php:95
 msgid "Shown in the \"Practice details\" section of the homepage."
 msgstr ""
 
-#: inc/admin-practice-info.php:93
+#: inc/admin-practice-info.php:98
 msgid "How you meet with clients"
 msgstr ""
 
-#: inc/admin-practice-info.php:95
-#: inc/template-functions.php:44
+#: inc/admin-practice-info.php:100
+#: inc/template-functions.php:45
 msgid "In person and telehealth"
 msgstr ""
 
-#: inc/admin-practice-info.php:98
-#: page-templates/template-contact.php:50
+#: inc/admin-practice-info.php:103
+#: page-templates/template-contact.php:53
 msgid "Hours"
 msgstr ""
 
-#: inc/admin-practice-info.php:101
+#: inc/admin-practice-info.php:106
 msgid ""
 "Monday–Thursday, 9am–6pm\n"
 "Friday by appointment"
 msgstr ""
 
-#: inc/admin-practice-info.php:104
+#: inc/admin-practice-info.php:109
 msgid "Fees"
 msgstr ""
 
-#: inc/admin-practice-info.php:107
+#: inc/admin-practice-info.php:112
 msgid "$200 per 50-minute session. Sliding scale available."
 msgstr ""
 
-#: inc/admin-practice-info.php:110
+#: inc/admin-practice-info.php:115
 msgid "Insurance"
 msgstr ""
 
-#: inc/admin-practice-info.php:113
+#: inc/admin-practice-info.php:118
 msgid "In-network with Aetna and Cigna. Superbills available for out-of-network reimbursement."
 msgstr ""
 
-#: inc/admin-practice-info.php:118
-msgid "License"
-msgstr ""
-
-#: inc/admin-practice-info.php:122
-msgid "License information"
+#: inc/admin-practice-info.php:119
+msgid "You can add links with HTML, e.g. <a href=\"https://headway.co\">Headway</a>, and <strong>bold</strong> or <em>italics</em>. Other HTML is removed."
 msgstr ""
 
 #: inc/admin-practice-info.php:124
+msgid "License"
+msgstr ""
+
+#: inc/admin-practice-info.php:128
+msgid "License information"
+msgstr ""
+
+#: inc/admin-practice-info.php:130
 msgid "LCSW, California #12345"
 msgstr ""
 
-#: inc/admin-practice-info.php:125
+#: inc/admin-practice-info.php:131
 msgid "Shown in the footer on every page. Many state licensing boards require this on your website."
 msgstr ""
 
-#: inc/admin-practice-info.php:150
-#: inc/admin-practice-info.php:151
-#: inc/admin-practice-info.php:289
-#: inc/admin-practice-info.php:354
+#: inc/admin-practice-info.php:163
+#: inc/admin-practice-info.php:164
+#: inc/admin-practice-info.php:327
+#: inc/admin-practice-info.php:392
 msgid "Practice Info"
 msgstr ""
 
-#: inc/admin-practice-info.php:174
+#: inc/admin-practice-info.php:187
 msgid "You do not have permission to change practice information."
 msgstr ""
 
-#: inc/admin-practice-info.php:250
+#: inc/admin-practice-info.php:288
 msgid "Choose your photo"
 msgstr ""
 
-#: inc/admin-practice-info.php:250
+#: inc/admin-practice-info.php:288
 msgid "Use this photo"
 msgstr ""
 
-#: inc/admin-practice-info.php:251
+#: inc/admin-practice-info.php:289
 msgid "Change photo"
 msgstr ""
 
-#: inc/admin-practice-info.php:251
+#: inc/admin-practice-info.php:289
 msgid "Choose photo"
 msgstr ""
 
-#: inc/admin-practice-info.php:254
+#: inc/admin-practice-info.php:292
 msgid "Remove photo"
 msgstr ""
 
-#: inc/admin-practice-info.php:258
+#: inc/admin-practice-info.php:296
 msgid "Describe the photo"
 msgstr ""
 
-#: inc/admin-practice-info.php:259
+#: inc/admin-practice-info.php:297
 msgid "Jane Smith smiling in her office"
 msgstr ""
 
-#: inc/admin-practice-info.php:260
+#: inc/admin-practice-info.php:298
 msgid "Read aloud to visitors who use screen readers."
 msgstr ""
 
-#: inc/admin-practice-info.php:290
+#: inc/admin-practice-info.php:328
 msgid "Keep your details up to date here. Changes appear across your whole website as soon as you click \"Save changes\"."
 msgstr ""
 
-#: inc/admin-practice-info.php:295
+#: inc/admin-practice-info.php:333
 msgid "Your practice information was saved."
 msgstr ""
 
-#: inc/admin-practice-info.php:296
+#: inc/admin-practice-info.php:334
 #: inc/admin-service-order.php:66
 msgid "View your website"
 msgstr ""
 
-#: inc/admin-practice-info.php:296
-#: inc/admin-service-order.php:66
-msgid "(opens in a new tab)"
-msgstr ""
-
-#: inc/admin-practice-info.php:301
+#: inc/admin-practice-info.php:339
 msgid "That email address didn't look right, so the previous one was kept. Please check it and save again."
 msgstr ""
 
-#: inc/admin-practice-info.php:304
+#: inc/admin-practice-info.php:342
 msgid "The map link didn't look like a web address, so the previous one was kept. It should start with https://"
 msgstr ""
 
-#: inc/admin-practice-info.php:331
+#: inc/admin-practice-info.php:369
 msgid "Save changes"
 msgstr ""
 
-#: inc/admin-practice-info.php:337
+#: inc/admin-practice-info.php:375
 msgid "Other things you can update"
 msgstr ""
 
-#: inc/admin-practice-info.php:354
+#: inc/admin-practice-info.php:392
 msgid "Your name, photo, phone, address, fees, and license"
 msgstr ""
 
 #. Template Name of the theme
-#: inc/admin-practice-info.php:356
+#: inc/admin-practice-info.php:394
 #: inc/post-types.php:19
+#: page-templates/template-services.php:3
 #: page-templates/template-services.php:24
 msgid "Services"
 msgstr ""
 
-#: inc/admin-practice-info.php:356
+#: inc/admin-practice-info.php:394
 msgid "Add, edit, or reorder the services you offer"
 msgstr ""
 
-#: inc/admin-practice-info.php:357
+#: inc/admin-practice-info.php:395
 msgid "Pages"
 msgstr ""
 
-#: inc/admin-practice-info.php:357
+#: inc/admin-practice-info.php:395
 msgid "About, Fees & FAQ, Contact, and legal pages"
 msgstr ""
 
-#: inc/admin-practice-info.php:358
+#: inc/admin-practice-info.php:396
 msgid "Homepage, colors & images"
 msgstr ""
 
-#: inc/admin-practice-info.php:358
+#: inc/admin-practice-info.php:396
 msgid "Homepage headline and photo, colors, logo"
 msgstr ""
 
-#: inc/admin-practice-info.php:378
+#: inc/admin-practice-info.php:416
 msgid "Edit Practice Info"
 msgstr ""
 
-#: inc/admin-practice-info.php:388
+#: inc/admin-practice-info.php:426
 msgid "Update your website"
 msgstr ""
 
-#: inc/admin-practice-info.php:390
+#: inc/admin-practice-info.php:428
 msgid "Where to change things on your site:"
 msgstr ""
 
@@ -387,7 +398,6 @@ msgstr ""
 msgid "Move %s up"
 msgstr ""
 
-#. translators: %s: service title
 #: inc/admin-service-order.php:99
 msgid "Move up"
 msgstr ""
@@ -398,7 +408,6 @@ msgstr ""
 msgid "Move %s down"
 msgstr ""
 
-#. translators: %s: service title
 #: inc/admin-service-order.php:101
 msgid "Move down"
 msgstr ""
@@ -415,19 +424,21 @@ msgstr ""
 msgid "Change order"
 msgstr ""
 
-#. translators: %s: site name
-#: inc/contact-form.php:142
+#: inc/contact-form.php:96
 #, php-format
 msgid "Call-back request — %s"
 msgstr ""
 
-#. translators: %s: site name
-#: inc/contact-form.php:144
+#: inc/contact-form.php:98
 #, php-format
 msgid "New consultation request — %s"
 msgstr ""
 
-#: inc/contact-form.php:146
+#: inc/contact-form.php:100
+msgid "[Possible spam] "
+msgstr ""
+
+#: inc/contact-form.php:102
 msgid "[Unverified] "
 msgstr ""
 
@@ -452,162 +463,257 @@ msgid "Crisis & Safety"
 msgstr ""
 
 #: inc/customizer.php:67
+msgid "Footer"
+msgstr ""
+
+#: inc/customizer.php:68
 msgid "Page Links"
 msgstr ""
 
-#: inc/customizer.php:74
-msgid "Pick any colors you like. To keep the site readable for everyone (WCAG AA), text, links, and focus outlines are automatically darkened or lightened where needed so they always contrast with the background behind them."
+#: inc/customizer.php:76
+msgid "Show the site icon in the header, beside your name"
 msgstr ""
 
 #: inc/customizer.php:77
-msgid "Primary (buttons, links)"
-msgstr ""
-
-#: inc/customizer.php:77
-msgid "Button text is set to white or black automatically. Links use a darker shade if this color is too light to read."
+msgid "Show the site icon large on the homepage, beside the headline"
 msgstr ""
 
 #: inc/customizer.php:78
+msgid "Show the site icon in the footer"
+msgstr ""
+
+#: inc/customizer.php:90
+msgid "Besides the browser tab, your site icon can be shown on the site itself. (Hidden in the header if you've set a logo.)"
+msgstr ""
+
+#: inc/customizer.php:97
+msgid "Pick any colors you like. To keep the site readable for everyone (WCAG AA), text, links, and focus outlines are automatically darkened or lightened where needed so they always contrast with the background behind them."
+msgstr ""
+
+#: inc/customizer.php:100
+msgid "Primary (buttons, links)"
+msgstr ""
+
+#: inc/customizer.php:100
+msgid "Button text is set to white or black automatically. Links use a darker shade if this color is too light to read."
+msgstr ""
+
+#: inc/customizer.php:101
 msgid "Secondary accent"
 msgstr ""
 
-#: inc/customizer.php:79
+#: inc/customizer.php:102
 msgid "Body text"
 msgstr ""
 
-#: inc/customizer.php:80
+#: inc/customizer.php:103
 msgid "Headings"
 msgstr ""
 
-#: inc/customizer.php:81
+#: inc/customizer.php:104
 msgid "Alternate section background"
 msgstr ""
 
-#: inc/customizer.php:82
+#: inc/customizer.php:105
 msgid "Header background"
 msgstr ""
 
-#: inc/customizer.php:83
+#: inc/customizer.php:106
 msgid "Card and form background"
 msgstr ""
 
-#: inc/customizer.php:83
+#: inc/customizer.php:106
 msgid "Service cards and the call-back form."
 msgstr ""
 
-#: inc/customizer.php:84
+#: inc/customizer.php:107
 msgid "Footer and crisis bar background"
 msgstr ""
 
-#: inc/customizer.php:84
+#: inc/customizer.php:107
 msgid "Text color is set automatically."
 msgstr ""
 
-#: inc/customizer.php:85
+#: inc/customizer.php:108
 msgid "Hero image overlay"
 msgstr ""
 
-#: inc/customizer.php:107
+#: inc/customizer.php:130
 msgid "Hero overlay strength (%)"
 msgstr ""
 
-#: inc/customizer.php:108
+#: inc/customizer.php:131
 msgid "Darkens the hero image so the heading stays readable. 40% or more is recommended."
 msgstr ""
 
-#: inc/customizer.php:118
+#: inc/customizer.php:141
 msgid "Hero image"
 msgstr ""
 
-#: inc/customizer.php:118
+#: inc/customizer.php:141
 msgid "Wide landscape photo, at least 1920×1080. Leave empty for a solid color."
 msgstr ""
 
-#: inc/customizer.php:119
+#: inc/customizer.php:142
 msgid "Heading"
 msgstr ""
 
-#: inc/customizer.php:120
+#: inc/customizer.php:143
 msgid "Subheading"
 msgstr ""
 
-#: inc/customizer.php:121
+#: inc/customizer.php:143
+msgid "Leave a blank line between paragraphs to space them apart."
+msgstr ""
+
+#: inc/customizer.php:144
 msgid "Button text (links to Contact page)"
 msgstr ""
 
-#: inc/customizer.php:126
+#: inc/customizer.php:155
+msgid "Header button text"
+msgstr ""
+
+#: inc/customizer.php:156
+msgid "The button at the top of every page. It goes to your Contact page, or to the \"Request a call back\" form if you don't have one. Keep it short and inviting, e.g. \"Let's talk\" or \"Reach out\"."
+msgstr ""
+
+#: inc/customizer.php:159
 msgid "Services heading"
 msgstr ""
 
-#: inc/customizer.php:127
+#: inc/customizer.php:160
 msgid "Services introduction"
 msgstr ""
 
-#: inc/customizer.php:128
+#: inc/customizer.php:161
 msgid "Number of services on the homepage"
 msgstr ""
 
-#: inc/customizer.php:129
-msgid "Closing call-to-action heading"
-msgstr ""
-
-#: inc/customizer.php:130
-msgid "Closing call-to-action text"
-msgstr ""
-
-#: inc/customizer.php:140
-msgid "Show the crisis bar at the top of every page"
-msgstr ""
-
-#: inc/customizer.php:141
-msgid "The crisis notice in the footer is always shown and can't be turned off."
-msgstr ""
-
-#: inc/customizer.php:145
-msgid "Phone numbers you type here (like 988, 911, or (555) 123-4567) automatically become tap-to-call links. Text HOME to 741741 becomes a tap-to-text link. Any field left blank goes back to the standard wording, so crisis information can't disappear by accident."
-msgstr ""
-
-#: inc/customizer.php:148
-msgid "Crisis bar text (top of page)"
-msgstr ""
-
-#: inc/customizer.php:149
-msgid "Footer crisis heading"
-msgstr ""
-
-#: inc/customizer.php:150
-msgid "Footer crisis resources"
-msgstr ""
-
-#: inc/customizer.php:150
-msgid "One resource per line. Each line becomes a bullet point."
-msgstr ""
-
-#: inc/customizer.php:151
-msgid "Footer note"
-msgstr ""
-
-#: inc/customizer.php:151
-msgid "Shown below the resources."
-msgstr ""
-
-#: inc/customizer.php:152
-msgid "Contact form safety note"
-msgstr ""
-
-#: inc/customizer.php:152
-msgid "Shown above both forms: the Contact page form and the \"Request a call back\" form on the homepage and Services page."
+#: inc/customizer.php:169
+msgid "Fill empty spaces in the services grid with a welcome card"
 msgstr ""
 
 #: inc/customizer.php:170
+msgid "When your services don't fill the last row, the gap becomes a card inviting visitors to reach out. It appears only when there's a gap, and resizes to fit it."
+msgstr ""
+
+#: inc/customizer.php:173
+msgid "Welcome card heading"
+msgstr ""
+
+#: inc/customizer.php:174
+msgid "Welcome card text"
+msgstr ""
+
+#: inc/customizer.php:174
+msgid "The card's button uses the same text and destination as the header button."
+msgstr ""
+
+#: inc/customizer.php:175
+msgid "Closing call-to-action heading"
+msgstr ""
+
+#: inc/customizer.php:176
+msgid "Closing call-to-action text"
+msgstr ""
+
+#: inc/customizer.php:177
+msgid "Call-back button text"
+msgstr ""
+
+#: inc/customizer.php:185
+msgid "Call-back button link (optional)"
+msgstr ""
+
+#: inc/customizer.php:186
+msgid "Send the button to another site instead, e.g. your online booking page. It opens in a new tab. Leave blank to open the call-back form."
+msgstr ""
+
+#: inc/customizer.php:199
+msgid "Show the crisis bar at the top of every page"
+msgstr ""
+
+#: inc/customizer.php:200
+msgid "The crisis notice in the footer is always shown and can't be turned off."
+msgstr ""
+
+#: inc/customizer.php:204
+msgid "Phone numbers you type here (like 988, 911, or (555) 123-4567) automatically become tap-to-call links. Text HOME to 741741 becomes a tap-to-text link. Any field left blank goes back to the standard wording, so crisis information can't disappear by accident."
+msgstr ""
+
+#: inc/customizer.php:207
+msgid "Crisis bar text (top of page)"
+msgstr ""
+
+#: inc/customizer.php:208
+msgid "Footer crisis heading"
+msgstr ""
+
+#: inc/customizer.php:211
+msgid "Footer crisis resources"
+msgstr ""
+
+#. translators: 1: example link HTML, 2: example bold HTML
+#: inc/customizer.php:215
+#, php-format
+msgid "One resource per line. Each line becomes a bullet point. You can add links with HTML, e.g. %1$s, and bold or italics, e.g. %2$s. Other HTML is removed. Phone numbers outside links still become tap-to-call links."
+msgstr ""
+
+#: inc/customizer.php:221
+msgid "Footer note"
+msgstr ""
+
+#: inc/customizer.php:221
+msgid "Shown below the resources."
+msgstr ""
+
+#: inc/customizer.php:222
+msgid "Contact form safety note"
+msgstr ""
+
+#: inc/customizer.php:222
+msgid "Shown above both forms: the Contact page form and the \"Request a call back\" form on the homepage and Services page."
+msgstr ""
+
+#: inc/customizer.php:246
+msgid "Show the website credit at the bottom of every page"
+msgstr ""
+
+#: inc/customizer.php:249
+msgid "Credit wording"
+msgstr ""
+
+#: inc/customizer.php:249
+msgid "Shown before the name. Leave blank for \"Developed & maintained by\"."
+msgstr ""
+
+#: inc/customizer.php:250
+#: template-parts/contact-form.php:77
+msgid "Name"
+msgstr ""
+
+#: inc/customizer.php:250
+msgid "The person or company who built and looks after the website. Leave blank to hide the credit."
+msgstr ""
+
+#: inc/customizer.php:258
+msgid "Link (optional)"
+msgstr ""
+
+#: inc/customizer.php:259
+msgid "The name links here and opens in a new tab. Leave blank for no link."
+msgstr ""
+
+#: inc/customizer.php:266
 msgid "About page"
 msgstr ""
 
-#: inc/customizer.php:171
+#: inc/customizer.php:267
 msgid "Services page"
 msgstr ""
 
-#: inc/customizer.php:172
+#: inc/customizer.php:268
 msgid "Contact page"
 msgstr ""
 
@@ -647,134 +753,6 @@ msgstr ""
 msgid "Services offered by the practice. Excerpt = short summary on the homepage; content = full description on the Services page. Reorder under Services → Change Order."
 msgstr ""
 
-#: inc/recaptcha.php:69
-#: inc/recaptcha.php:70
-#: inc/recaptcha.php:86
-msgid "Spam Protection"
-msgstr ""
-
-#: inc/recaptcha.php:87
-msgid "Google reCAPTCHA helps stop automated spam from reaching your inbox through the contact forms. The forms already include a hidden spam trap; reCAPTCHA adds a stronger check."
-msgstr ""
-
-#: inc/recaptcha.php:90
-msgid "reCAPTCHA is turned on but isn't running yet — add both the site key and the secret key below."
-msgstr ""
-
-#: inc/recaptcha.php:97
-msgid "Status"
-msgstr ""
-
-#: inc/recaptcha.php:99
-msgid "Use reCAPTCHA on the contact forms"
-msgstr ""
-
-#: inc/recaptcha.php:103
-msgid "Type"
-msgstr ""
-
-#: inc/recaptcha.php:106
-msgid "reCAPTCHA type"
-msgstr ""
-
-#: inc/recaptcha.php:107
-msgid "v3 — invisible (recommended)"
-msgstr ""
-
-#: inc/recaptcha.php:108
-msgid "No puzzles or checkboxes for visitors, which is best for accessibility."
-msgstr ""
-
-#: inc/recaptcha.php:110
-msgid "v2 — \"I'm not a robot\" checkbox"
-msgstr ""
-
-#: inc/recaptcha.php:111
-msgid "Visitors tick a box and are sometimes shown image puzzles."
-msgstr ""
-
-#: inc/recaptcha.php:113
-msgid "Your keys must be created for the same type you choose here."
-msgstr ""
-
-#: inc/recaptcha.php:117
-msgid "Site key"
-msgstr ""
-
-#: inc/recaptcha.php:123
-msgid "Secret key"
-msgstr ""
-
-#: inc/recaptcha.php:126
-msgid "Saved — leave blank to keep it"
-msgstr ""
-
-#: inc/recaptcha.php:128
-msgid "Remove the saved secret key"
-msgstr ""
-
-#: inc/recaptcha.php:130
-msgid "Kept private: it's never shown again after saving."
-msgstr ""
-
-#: inc/recaptcha.php:134
-msgid "Strictness (v3 only)"
-msgstr ""
-
-#: inc/recaptcha.php:137
-msgid "Google scores each submission from 0.0 (likely a bot) to 1.0 (likely a person). Submissions below this score are blocked. 0.5 is a good default; lower it if real people are being blocked."
-msgstr ""
-
-#: inc/recaptcha.php:144
-msgid "Getting your keys"
-msgstr ""
-
-#. translators: %s: link to the Google reCAPTCHA admin console
-#: inc/recaptcha.php:150
-#, php-format
-msgid "Sign in to the %s with a Google account."
-msgstr ""
-
-#: inc/recaptcha.php:151
-msgid "Google reCAPTCHA admin console"
-msgstr ""
-
-#: inc/recaptcha.php:155
-msgid "Choose the same type you picked above (score-based v3, or v2 \"I'm not a robot\" checkbox)."
-msgstr ""
-
-#. translators: %s: this site's domain
-#: inc/recaptcha.php:157
-#, php-format
-msgid "Add your website's domain: %s"
-msgstr ""
-
-#: inc/recaptcha.php:158
-msgid "Copy the site key and secret key into the fields above and save."
-msgstr ""
-
-#: inc/recaptcha.php:160
-msgid "Privacy:"
-msgstr ""
-
-#: inc/recaptcha.php:160
-msgid "reCAPTCHA sends visitor and device information to Google. Mention it in your Privacy Policy."
-msgstr ""
-
-#. translators: 1: Google Privacy Policy link, 2: Google Terms of Service link
-#: inc/recaptcha.php:202
-#, php-format
-msgid "This form is protected by reCAPTCHA and the Google %1$s and %2$s apply."
-msgstr ""
-
-#: inc/recaptcha.php:203
-msgid "Privacy Policy"
-msgstr ""
-
-#: inc/recaptcha.php:204
-msgid "Terms of Service"
-msgstr ""
-
 #: inc/setup.php:40
 msgid "Primary Menu"
 msgstr ""
@@ -803,74 +781,129 @@ msgstr ""
 msgid "Write a short, welcoming introduction here: who you work with, how you work, and what clients can expect from a first session."
 msgstr ""
 
-#: inc/template-functions.php:51
-msgid "How I can help"
-msgstr ""
-
-#: inc/template-functions.php:54
-msgid "Ready to take the first step?"
-msgstr ""
-
-#: inc/template-functions.php:55
-msgid "Reach out for a free 15-minute consultation to see whether we're a good fit."
-msgstr ""
-
-#: inc/template-functions.php:59
-msgid "In crisis? Call or text 988, or call 911 in an emergency."
+#: inc/template-functions.php:52
+msgid "Let's talk"
 msgstr ""
 
 #: inc/template-functions.php:60
-msgid "If you are in crisis"
+msgid "How I can help"
 msgstr ""
 
 #: inc/template-functions.php:64
-msgid "Call or text 988 — the Suicide & Crisis Lifeline, free and available 24/7."
+msgid "Not sure where to start?"
 msgstr ""
 
 #: inc/template-functions.php:65
-msgid "If you or someone else is in immediate danger, call 911 or go to the nearest emergency room."
+msgid "You don't need to know which of these fits. Reach out, and we'll figure it out together."
 msgstr ""
 
 #: inc/template-functions.php:66
-msgid "Prefer texting? Text HOME to 741741 (Crisis Text Line)."
+msgid "Request a call back"
+msgstr ""
+
+#: inc/template-functions.php:68
+msgid "Ready to take the first step?"
 msgstr ""
 
 #: inc/template-functions.php:69
+msgid "Reach out for a free 15-minute consultation to see whether we're a good fit."
+msgstr ""
+
+#: inc/template-functions.php:73
+msgid "In crisis? Call or text 988, or call 911 in an emergency."
+msgstr ""
+
+#: inc/template-functions.php:74
+msgid "If you are in crisis"
+msgstr ""
+
+#: inc/template-functions.php:78
+msgid "Call or text 988 — the Suicide & Crisis Lifeline, free and available 24/7."
+msgstr ""
+
+#: inc/template-functions.php:79
+msgid "If you or someone else is in immediate danger, call 911 or go to the nearest emergency room."
+msgstr ""
+
+#: inc/template-functions.php:80
+msgid "Prefer texting? Text HOME to 741741 (Crisis Text Line)."
+msgstr ""
+
+#: inc/template-functions.php:83
 msgid "This website, email, and contact form are not monitored for emergencies."
 msgstr ""
 
-#: inc/template-functions.php:70
+#: inc/template-functions.php:84
 msgid "Please don't include sensitive health details in this form — we can discuss those privately. This form is not monitored for emergencies; if you are in crisis, call or text 988."
 msgstr ""
 
+#: inc/template-functions.php:88
+msgid "Developed & maintained by"
+msgstr ""
+
 #. Template Name of the theme
+#: page-templates/template-contact.php:3
 msgid "Contact"
 msgstr ""
 
-#: page-templates/template-contact.php:24
+#: page-templates/template-contact.php:26
 msgid "Send a message"
 msgstr ""
 
-#: page-templates/template-contact.php:37
+#: page-templates/template-contact.php:40
 msgid "Contact details"
 msgstr ""
 
-#: page-templates/template-contact.php:38
+#: page-templates/template-contact.php:41
 msgid "Other ways to reach me"
 msgstr ""
 
-#: page-templates/template-contact.php:41
-#: template-parts/contact-form.php:88
+#: page-templates/template-contact.php:44
+#: template-parts/contact-form.php:83
 msgid "Phone"
 msgstr ""
 
-#: page-templates/template-contact.php:44
-#: template-parts/contact-form.php:93
+#: page-templates/template-contact.php:47
+#: template-parts/contact-form.php:88
 msgid "Email"
 msgstr ""
 
-#: page-templates/template-contact.php:47
+#: page-templates/template-contact.php:50
 msgid "Office"
+msgstr ""
+
+#. translators: %s: the words searched for
+#: search.php:24
+#, php-format
+msgid "Results for “%s”"
+msgstr ""
+
+#: search.php:26
+msgid "Search"
+msgstr ""
+
+#. translators: %s: number of results
+#: search.php:41
+#, php-format
+msgid "%s result"
+msgid_plural "%s results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: search.php:63
+msgid "Previous"
+msgstr ""
+
+#: search.php:64
+msgid "Next"
+msgstr ""
+
+#: search.php:65
+msgid "More results"
+msgstr ""
+
+#: search.php:70
+msgid "Nothing matched. Try fewer or different words."
 msgstr ""
 
 #: template-parts/contact-form.php:29
@@ -893,7 +926,6 @@ msgstr ""
 msgid "Sorry, something went wrong with the form. Please reload the page and try again, or call instead."
 msgstr ""
 
-#. translators: %s: practice phone number
 #: template-parts/contact-form.php:44
 #, php-format
 msgid "You've sent several messages in a short time. Please wait about 10 minutes and try again, or call %s."
@@ -903,7 +935,6 @@ msgstr ""
 msgid "You've sent several messages in a short time. Please wait about 10 minutes and try again."
 msgstr ""
 
-#. translators: %s: practice phone number
 #: template-parts/contact-form.php:52
 #, php-format
 msgid "Sorry, we couldn't confirm this message came from a person, so it wasn't sent. Please try again, or call %s."
@@ -913,31 +944,27 @@ msgstr ""
 msgid "Sorry, we couldn't confirm this message came from a person, so it wasn't sent. Please try again."
 msgstr ""
 
-#: template-parts/contact-form.php:82
-msgid "Name"
-msgstr ""
-
-#: template-parts/contact-form.php:101
+#: template-parts/contact-form.php:96
 msgid "Phone (optional)"
 msgstr ""
 
-#: template-parts/contact-form.php:108
+#: template-parts/contact-form.php:103
 msgid "Briefly, what are you looking for?"
 msgstr ""
 
-#: template-parts/contact-form.php:108
+#: template-parts/contact-form.php:103
 msgid "How can I help?"
 msgstr ""
 
-#: template-parts/contact-form.php:116
+#: template-parts/contact-form.php:111
 msgid "* Required"
 msgstr ""
 
-#: template-parts/contact-form.php:118
+#: template-parts/contact-form.php:113
 msgid "Send request"
 msgstr ""
 
-#: template-parts/contact-form.php:118
+#: template-parts/contact-form.php:113
 msgid "Send message"
 msgstr ""
 
@@ -953,6 +980,24 @@ msgstr ""
 msgid "Back to the homepage"
 msgstr ""
 
+#: template-parts/content/service-card.php:50
+msgid "Read more"
+msgstr ""
+
+#. translators: %s: service name
+#: template-parts/content/service-card.php:50
+#, php-format
+msgid "about %s"
+msgstr ""
+
+#: template-parts/content/service-card.php:61
+msgid "Close"
+msgstr ""
+
+#: template-parts/content/service-card.php:81
+msgid "See all services"
+msgstr ""
+
 #: template-parts/crisis-bar.php:8
 msgid "Crisis resources"
 msgstr ""
@@ -961,24 +1006,35 @@ msgstr ""
 msgid "Meet your therapist"
 msgstr ""
 
-#: template-parts/home/about.php:27
+#: template-parts/home/about.php:30
+#: template-parts/home/about.php:31
+msgid "Continue reading"
+msgstr ""
+
+#: template-parts/home/about.php:30
+msgid "Show less"
+msgstr ""
+
+#: template-parts/home/about.php:35
 msgid "More about my approach"
 msgstr ""
 
-#: template-parts/home/cta.php:30
-msgid "Request a call back"
-msgstr ""
-
-#: template-parts/home/cta.php:34
+#: template-parts/home/cta.php:47
 msgid "or call"
 msgstr ""
 
-#: template-parts/home/cta.php:54
+#: template-parts/home/cta.php:69
 msgid "More ways to get in touch"
 msgstr ""
 
+#. translators: %s: site name
+#: template-parts/home/hero.php:26
+#, php-format
+msgid "%s logo"
+msgstr ""
+
 #. translators: %s: phone number
-#: template-parts/home/hero.php:38
+#: template-parts/home/hero.php:49
 #, php-format
 msgid "Call %s"
 msgstr ""
@@ -1011,7 +1067,7 @@ msgstr ""
 msgid "Add a service"
 msgstr ""
 
-#: template-parts/home/services.php:51
+#: template-parts/home/services.php:89
 msgid "View all services"
 msgstr ""
 

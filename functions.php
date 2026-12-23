@@ -9,6 +9,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'ANNEFPUGH_VERSION', '1.1.0' );
 
-foreach ( array( 'template-functions', 'setup', 'disable-comments', 'hardening', 'post-types', 'customizer', 'custom-css', 'spam-protection', 'form-guard', 'contact-form', 'schema', 'admin-practice-info', 'admin-service-order' ) as $annefpugh_file ) {
+// Hardening + spam protection, shared unchanged across themes (inc/site-guard/README.md).
+require_once get_template_directory() . '/inc/site-guard/site-guard.php';
+add_theme_support(
+	'site-guard',
+	array(
+		'blog'          => false, // No category/tag/date archives or post feeds.
+		'comments'      => false, // Comments closed everywhere.
+		'legacy_option' => 'annefpugh_spam_protection', // Spam-protection keys saved before Site Guard.
+	)
+);
+
+foreach ( array( 'template-functions', 'setup', 'post-types', 'customizer', 'custom-css', 'contact-form', 'schema', 'admin-practice-info', 'admin-service-order' ) as $annefpugh_file ) {
 	require get_template_directory() . '/inc/' . $annefpugh_file . '.php';
 }

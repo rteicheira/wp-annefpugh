@@ -3,7 +3,7 @@
  * Contact form handler (both the Contact page form and the homepage
  * "quick" form), sending to the email set under Practice Info.
  *
- * Spam defenses come from inc/form-guard.php: honeypot, signed timestamp,
+ * Spam defenses come from inc/site-guard/form-guard.php: honeypot, signed timestamp,
  * per-visitor rate limit, optional Turnstile/reCAPTCHA, and a link check.
  * Doubtful messages are delivered with a warning in the subject, never dropped.
  */
@@ -54,8 +54,8 @@ function annefpugh_handle_contact_form() {
 	$form_id = sanitize_key( annefpugh_contact_field( 'annefpugh_form' ) );
 	$form_id = '' !== $form_id ? $form_id : 'contact-form';
 
-	// 1. Spam checks (inc/form-guard.php). A filled honeypot pretends it worked.
-	$guard    = annefpugh_form_guard_check( 'contact', array( 'text' => annefpugh_contact_field( 'annefpugh_message' ) ) );
+	// 1. Spam checks (inc/site-guard/form-guard.php). A filled honeypot pretends it worked.
+	$guard    = site_guard_form_check( 'contact', array( 'text' => annefpugh_contact_field( 'annefpugh_message' ) ) );
 	$redirect = array(
 		'honeypot' => 'sent',
 		'expired'  => 'expired',
@@ -87,7 +87,7 @@ function annefpugh_handle_contact_form() {
 	}
 
 	// 3. Send.
-	annefpugh_form_guard_record( 'contact' );
+	site_guard_form_record( 'contact' );
 
 	$to       = is_email( annefpugh_mod( 'email' ) ) ? annefpugh_mod( 'email' ) : get_option( 'admin_email' );
 	$site     = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );

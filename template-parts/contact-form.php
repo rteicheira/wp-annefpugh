@@ -70,7 +70,7 @@ $annefpugh_messages = array(
 		<input type="hidden" name="annefpugh_variant" value="<?php echo esc_attr( $annefpugh_quick ? 'quick' : 'full' ); ?>">
 		<?php wp_referer_field(); ?>
 
-		<?php echo annefpugh_form_guard_fields( $annefpugh_form_id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
+		<?php echo site_guard_form_fields( $annefpugh_form_id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
 
 		<div class="form-row">
 			<div class="form-field">
@@ -106,7 +106,7 @@ $annefpugh_messages = array(
 			<textarea id="<?php echo esc_attr( $annefpugh_field( 'message' ) ); ?>" name="annefpugh_message" rows="<?php echo $annefpugh_quick ? 4 : 6; ?>" required aria-required="true" maxlength="2000"></textarea>
 		</div>
 
-		<?php echo annefpugh_captcha_field_html( 'contact' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
+		<?php echo site_guard_captcha_field_html( 'contact' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
 
 		<p class="form-required-note"><?php esc_html_e( '* Required', 'annefpugh' ); ?></p>
 		<button class="button button--large" type="submit">
