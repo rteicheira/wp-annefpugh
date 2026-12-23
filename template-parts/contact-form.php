@@ -13,6 +13,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+wp_enqueue_script( 'annefpugh-contact-form' );
+
 $annefpugh_form_id = sanitize_key( $args['id'] );
 $annefpugh_quick   = 'quick' === $args['variant'];
 $annefpugh_field   = function ( $name ) use ( $annefpugh_form_id ) {
@@ -35,7 +37,7 @@ $annefpugh_messages = array(
 			: __( 'Please fill in your name, a valid email address, and a message.', 'annefpugh' ),
 	),
 	'error'   => array( 'error', 'alert', __( 'Sorry, your message couldn\'t be sent. Please try again or call instead.', 'annefpugh' ) ),
-	'expired' => array( 'error', 'alert', __( 'Sorry, something went wrong with the form. Please reload the page and try again, or call instead.', 'annefpugh' ) ),
+	'expired' => array( 'error', 'alert', __( 'Sorry, something went wrong with the form. Please try again, or call instead.', 'annefpugh' ) ),
 	'busy'    => array(
 		'error',
 		'alert',
@@ -54,10 +56,16 @@ $annefpugh_messages = array(
 	),
 );
 ?>
-<div class="contact-form-wrap" id="<?php echo esc_attr( $annefpugh_form_id ); ?>">
+<div class="contact-form-wrap" id="<?php echo esc_attr( $annefpugh_form_id ); ?>" data-status="<?php echo esc_attr( $annefpugh_status ); ?>">
 	<?php if ( isset( $annefpugh_messages[ $annefpugh_status ] ) ) : ?>
 		<?php list( $annefpugh_kind, $annefpugh_role, $annefpugh_text ) = $annefpugh_messages[ $annefpugh_status ]; ?>
-		<p class="notice notice--<?php echo esc_attr( $annefpugh_kind ); ?>" role="<?php echo esc_attr( $annefpugh_role ); ?>"><?php echo esc_html( $annefpugh_text ); ?></p>
+		<p class="notice notice--<?php echo esc_attr( $annefpugh_kind ); ?>" role="<?php echo esc_attr( $annefpugh_role ); ?>">
+			<?php echo esc_html( $annefpugh_text ); ?>
+			<?php if ( 'error' === $annefpugh_kind ) : ?>
+				<?php // Shown by assets/js/contact-form.js when it has put the text back. ?>
+				<span data-form-restored hidden><?php esc_html_e( 'What you wrote is still in the form.', 'annefpugh' ); ?></span>
+			<?php endif; ?>
+		</p>
 	<?php endif; ?>
 
 	<p class="form-privacy-note">

@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T05:07:40+00:00\n"
+"POT-Creation-Date: 2026-12-23T21:51:47+00:00\n"
 "Project-Id-Version: Single Provider Therapy 1.1.0\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/a\n"
 "X-Domain: annefpugh\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -38,8 +38,8 @@ msgid "Policies"
 msgstr ""
 
 #: footer.php:89
-#: inc/admin-practice-info.php:334
-#: inc/admin-service-order.php:66
+#: incdmin-practice-info.php:334
+#: incdmin-service-order.php:66
 #: template-parts/home/cta.php:38
 msgid "(opens in a new tab)"
 msgstr ""
@@ -56,371 +56,375 @@ msgstr ""
 msgid "Main"
 msgstr ""
 
-#: inc/admin-practice-info.php:22
+#: incdmin-practice-info.php:22
 msgid "About you"
 msgstr ""
 
-#: inc/admin-practice-info.php:23
+#: incdmin-practice-info.php:23
 msgid "How you appear on the homepage and in the footer."
 msgstr ""
 
-#: inc/admin-practice-info.php:26
+#: incdmin-practice-info.php:26
 msgid "Your name"
 msgstr ""
 
-#: inc/admin-practice-info.php:28
+#: incdmin-practice-info.php:28
 msgid "Jane Smith"
 msgstr ""
 
-#: inc/admin-practice-info.php:29
+#: incdmin-practice-info.php:29
 msgid "As clients should see it. If left blank, the site title is used."
 msgstr ""
 
-#: inc/admin-practice-info.php:32
+#: incdmin-practice-info.php:32
 msgid "Credentials"
 msgstr ""
 
-#: inc/admin-practice-info.php:34
+#: incdmin-practice-info.php:34
 msgid "LCSW"
 msgstr ""
 
-#: inc/admin-practice-info.php:35
+#: incdmin-practice-info.php:35
 msgid "The letters after your name."
 msgstr ""
 
-#: inc/admin-practice-info.php:38
+#: incdmin-practice-info.php:38
 msgid "Your photo"
 msgstr ""
 
-#: inc/admin-practice-info.php:40
+#: incdmin-practice-info.php:40
 msgid "A warm, friendly headshot. Portrait (taller than wide) photos look best."
 msgstr ""
 
-#: inc/admin-practice-info.php:43
+#: incdmin-practice-info.php:43
 msgid "Short introduction"
 msgstr ""
 
-#: inc/admin-practice-info.php:46
+#: incdmin-practice-info.php:46
 msgid "A few welcoming sentences shown next to your photo on the homepage. Press Enter for a new paragraph. You can use bold, italics, links, and lists."
 msgstr ""
 
-#: inc/admin-practice-info.php:51
+#: incdmin-practice-info.php:51
 msgid "How clients reach you"
 msgstr ""
 
-#: inc/admin-practice-info.php:52
+#: incdmin-practice-info.php:52
 msgid "Shown in the header, homepage, contact page, and footer."
 msgstr ""
 
-#: inc/admin-practice-info.php:55
+#: incdmin-practice-info.php:55
 msgid "Phone number"
 msgstr ""
 
-#: inc/admin-practice-info.php:57
+#: incdmin-practice-info.php:57
 msgid "(555) 123-4567"
 msgstr ""
 
-#: inc/admin-practice-info.php:58
+#: incdmin-practice-info.php:58
 msgid "Visitors on a phone can tap it to call."
 msgstr ""
 
-#: inc/admin-practice-info.php:61
+#: incdmin-practice-info.php:61
 msgid "Email address"
 msgstr ""
 
-#: inc/admin-practice-info.php:63
+#: incdmin-practice-info.php:63
 msgid "you@yourpractice.com"
 msgstr ""
 
-#: inc/admin-practice-info.php:64
+#: incdmin-practice-info.php:64
 msgid "Contact form messages are sent here. Unless you hide it below, it's also shown in the footer and on your Contact page."
 msgstr ""
 
-#: inc/admin-practice-info.php:67
+#: incdmin-practice-info.php:67
 msgid "Email privacy"
 msgstr ""
 
-#: inc/admin-practice-info.php:69
+#: incdmin-practice-info.php:69
 msgid "Don't show my email address on the website"
 msgstr ""
 
-#: inc/admin-practice-info.php:70
+#: incdmin-practice-info.php:70
 msgid "Visitors will reach you through the contact forms instead, and you'll still receive their messages at the address above. Hiding it also keeps it away from spammers who collect addresses from websites."
 msgstr ""
 
-#: inc/admin-practice-info.php:75
+#: incdmin-practice-info.php:75
 #: template-parts/home/practice-info.php:33
 msgid "Location"
 msgstr ""
 
-#: inc/admin-practice-info.php:76
+#: incdmin-practice-info.php:76
 msgid "Leave these blank if you only see clients by telehealth."
 msgstr ""
 
-#: inc/admin-practice-info.php:79
+#: incdmin-practice-info.php:79
 msgid "Office address"
 msgstr ""
 
-#: inc/admin-practice-info.php:82
+#: incdmin-practice-info.php:82
 msgid ""
 "123 Main Street, Suite 200\n"
 "Berkeley, CA 94707"
 msgstr ""
 
-#: inc/admin-practice-info.php:83
+#: incdmin-practice-info.php:83
 msgid "Put each line of the address on its own line."
 msgstr ""
 
-#: inc/admin-practice-info.php:86
+#: incdmin-practice-info.php:86
 msgid "Map link"
 msgstr ""
 
-#: inc/admin-practice-info.php:89
+#: incdmin-practice-info.php:89
 msgid "Find your office in Google Maps, click \"Share\", then \"Copy link\", and paste it here. Adds a \"Get directions\" link."
 msgstr ""
 
-#: inc/admin-practice-info.php:94
+#: incdmin-practice-info.php:94
 msgid "Sessions, fees & insurance"
 msgstr ""
 
-#: inc/admin-practice-info.php:95
+#: incdmin-practice-info.php:95
 msgid "Shown in the \"Practice details\" section of the homepage."
 msgstr ""
 
-#: inc/admin-practice-info.php:98
+#: incdmin-practice-info.php:98
 msgid "How you meet with clients"
 msgstr ""
 
-#: inc/admin-practice-info.php:100
+#: incdmin-practice-info.php:100
 #: inc/template-functions.php:45
 msgid "In person and telehealth"
 msgstr ""
 
-#: inc/admin-practice-info.php:103
+#: incdmin-practice-info.php:103
 #: page-templates/template-contact.php:53
 msgid "Hours"
 msgstr ""
 
-#: inc/admin-practice-info.php:106
+#: incdmin-practice-info.php:106
 msgid ""
 "Monday–Thursday, 9am–6pm\n"
 "Friday by appointment"
 msgstr ""
 
-#: inc/admin-practice-info.php:109
+#: incdmin-practice-info.php:109
 msgid "Fees"
 msgstr ""
 
-#: inc/admin-practice-info.php:112
+#: incdmin-practice-info.php:112
 msgid "$200 per 50-minute session. Sliding scale available."
 msgstr ""
 
-#: inc/admin-practice-info.php:115
+#: incdmin-practice-info.php:115
 msgid "Insurance"
 msgstr ""
 
-#: inc/admin-practice-info.php:118
+#: incdmin-practice-info.php:118
 msgid "In-network with Aetna and Cigna. Superbills available for out-of-network reimbursement."
 msgstr ""
 
-#: inc/admin-practice-info.php:119
+#: incdmin-practice-info.php:119
 msgid "You can add links with HTML, e.g. <a href=\"https://headway.co\">Headway</a>, and <strong>bold</strong> or <em>italics</em>. Other HTML is removed."
 msgstr ""
 
-#: inc/admin-practice-info.php:124
+#: incdmin-practice-info.php:124
 msgid "License"
 msgstr ""
 
-#: inc/admin-practice-info.php:128
+#: incdmin-practice-info.php:128
 msgid "License information"
 msgstr ""
 
-#: inc/admin-practice-info.php:130
+#: incdmin-practice-info.php:130
 msgid "LCSW, California #12345"
 msgstr ""
 
-#: inc/admin-practice-info.php:131
+#: incdmin-practice-info.php:131
 msgid "Shown in the footer on every page. Many state licensing boards require this on your website."
 msgstr ""
 
-#: inc/admin-practice-info.php:163
-#: inc/admin-practice-info.php:164
-#: inc/admin-practice-info.php:327
-#: inc/admin-practice-info.php:392
+#: incdmin-practice-info.php:163
+#: incdmin-practice-info.php:164
+#: incdmin-practice-info.php:327
+#: incdmin-practice-info.php:392
 msgid "Practice Info"
 msgstr ""
 
-#: inc/admin-practice-info.php:187
+#: incdmin-practice-info.php:187
 msgid "You do not have permission to change practice information."
 msgstr ""
 
-#: inc/admin-practice-info.php:288
+#: incdmin-practice-info.php:288
 msgid "Choose your photo"
 msgstr ""
 
-#: inc/admin-practice-info.php:288
+#: incdmin-practice-info.php:288
 msgid "Use this photo"
 msgstr ""
 
-#: inc/admin-practice-info.php:289
+#: incdmin-practice-info.php:289
 msgid "Change photo"
 msgstr ""
 
-#: inc/admin-practice-info.php:289
+#: incdmin-practice-info.php:289
 msgid "Choose photo"
 msgstr ""
 
-#: inc/admin-practice-info.php:292
+#: incdmin-practice-info.php:292
 msgid "Remove photo"
 msgstr ""
 
-#: inc/admin-practice-info.php:296
+#: incdmin-practice-info.php:296
 msgid "Describe the photo"
 msgstr ""
 
-#: inc/admin-practice-info.php:297
+#: incdmin-practice-info.php:297
 msgid "Jane Smith smiling in her office"
 msgstr ""
 
-#: inc/admin-practice-info.php:298
+#: incdmin-practice-info.php:298
 msgid "Read aloud to visitors who use screen readers."
 msgstr ""
 
-#: inc/admin-practice-info.php:328
+#: incdmin-practice-info.php:328
 msgid "Keep your details up to date here. Changes appear across your whole website as soon as you click \"Save changes\"."
 msgstr ""
 
-#: inc/admin-practice-info.php:333
+#: incdmin-practice-info.php:333
 msgid "Your practice information was saved."
 msgstr ""
 
-#: inc/admin-practice-info.php:334
-#: inc/admin-service-order.php:66
+#: incdmin-practice-info.php:334
+#: incdmin-service-order.php:66
 msgid "View your website"
 msgstr ""
 
-#: inc/admin-practice-info.php:339
+#: incdmin-practice-info.php:339
 msgid "That email address didn't look right, so the previous one was kept. Please check it and save again."
 msgstr ""
 
-#: inc/admin-practice-info.php:342
+#: incdmin-practice-info.php:342
 msgid "The map link didn't look like a web address, so the previous one was kept. It should start with https://"
 msgstr ""
 
-#: inc/admin-practice-info.php:369
+#: incdmin-practice-info.php:369
 msgid "Save changes"
 msgstr ""
 
-#: inc/admin-practice-info.php:375
+#: incdmin-practice-info.php:375
 msgid "Other things you can update"
 msgstr ""
 
-#: inc/admin-practice-info.php:392
+#: incdmin-practice-info.php:392
 msgid "Your name, photo, phone, address, fees, and license"
 msgstr ""
 
 #. Template Name of the theme
-#: inc/admin-practice-info.php:394
+#: incdmin-practice-info.php:394
 #: inc/post-types.php:19
 #: page-templates/template-services.php:3
 #: page-templates/template-services.php:24
 msgid "Services"
 msgstr ""
 
-#: inc/admin-practice-info.php:394
+#: incdmin-practice-info.php:394
 msgid "Add, edit, or reorder the services you offer"
 msgstr ""
 
-#: inc/admin-practice-info.php:395
+#: incdmin-practice-info.php:395
 msgid "Pages"
 msgstr ""
 
-#: inc/admin-practice-info.php:395
+#: incdmin-practice-info.php:395
 msgid "About, Fees & FAQ, Contact, and legal pages"
 msgstr ""
 
-#: inc/admin-practice-info.php:396
+#: incdmin-practice-info.php:396
 msgid "Homepage, colors & images"
 msgstr ""
 
-#: inc/admin-practice-info.php:396
+#: incdmin-practice-info.php:396
 msgid "Homepage headline and photo, colors, logo"
 msgstr ""
 
-#: inc/admin-practice-info.php:416
+#: incdmin-practice-info.php:416
 msgid "Edit Practice Info"
 msgstr ""
 
-#: inc/admin-practice-info.php:426
+#: incdmin-practice-info.php:426
 msgid "Update your website"
 msgstr ""
 
-#: inc/admin-practice-info.php:428
+#: incdmin-practice-info.php:428
 msgid "Where to change things on your site:"
 msgstr ""
 
-#: inc/admin-service-order.php:17
-#: inc/admin-service-order.php:59
+#: incdmin-service-order.php:17
+#: incdmin-service-order.php:59
 msgid "Change Service Order"
 msgstr ""
 
-#: inc/admin-service-order.php:18
+#: incdmin-service-order.php:18
 msgid "Change Order"
 msgstr ""
 
-#: inc/admin-service-order.php:60
+#: incdmin-service-order.php:60
 msgid "Drag services into the order you want them to appear on your website, or use the Move up and Move down buttons. Then click \"Save order\"."
 msgstr ""
 
-#: inc/admin-service-order.php:65
+#: incdmin-service-order.php:65
 msgid "The new order was saved."
 msgstr ""
 
-#: inc/admin-service-order.php:73
+#: incdmin-service-order.php:73
 msgid "You haven't added any services yet."
 msgstr ""
 
-#: inc/admin-service-order.php:74
+#: incdmin-service-order.php:74
 msgid "Add your first service"
 msgstr ""
 
-#: inc/admin-service-order.php:83
+#: incdmin-service-order.php:83
 msgid "(no title)"
 msgstr ""
 
-#: inc/admin-service-order.php:86
+#: incdmin-service-order.php:86
 msgid "Drag to reorder"
 msgstr ""
 
+#: incdmin-service-order.php:97
+msgid "Password protected (not shown on the website)"
+msgstr ""
+
 #. translators: %s: service title
-#: inc/admin-service-order.php:99
+#: incdmin-service-order.php:102
 #, php-format
 msgid "Move %s up"
 msgstr ""
 
-#: inc/admin-service-order.php:99
+#: incdmin-service-order.php:102
 msgid "Move up"
 msgstr ""
 
 #. translators: %s: service title
-#: inc/admin-service-order.php:101
+#: incdmin-service-order.php:104
 #, php-format
 msgid "Move %s down"
 msgstr ""
 
-#: inc/admin-service-order.php:101
+#: incdmin-service-order.php:104
 msgid "Move down"
 msgstr ""
 
-#: inc/admin-service-order.php:108
+#: incdmin-service-order.php:111
 msgid "Save order"
 msgstr ""
 
-#: inc/admin-service-order.php:118
+#: incdmin-service-order.php:121
 msgid "You do not have permission to reorder services."
 msgstr ""
 
-#: inc/admin-service-order.php:163
+#: incdmin-service-order.php:166
 msgid "Change order"
 msgstr ""
 
@@ -689,7 +693,7 @@ msgid "Shown before the name. Leave blank for \"Developed & maintained by\"."
 msgstr ""
 
 #: inc/customizer.php:250
-#: template-parts/contact-form.php:77
+#: template-parts/contact-form.php:85
 msgid "Name"
 msgstr ""
 
@@ -859,12 +863,12 @@ msgid "Other ways to reach me"
 msgstr ""
 
 #: page-templates/template-contact.php:44
-#: template-parts/contact-form.php:83
+#: template-parts/contact-form.php:91
 msgid "Phone"
 msgstr ""
 
 #: page-templates/template-contact.php:47
-#: template-parts/contact-form.php:88
+#: template-parts/contact-form.php:96
 msgid "Email"
 msgstr ""
 
@@ -906,65 +910,69 @@ msgstr ""
 msgid "Nothing matched. Try fewer or different words."
 msgstr ""
 
-#: template-parts/contact-form.php:29
+#: template-parts/contact-form.php:31
 msgid "Thank you — your message was sent. I'll be in touch soon."
 msgstr ""
 
-#: template-parts/contact-form.php:34
+#: template-parts/contact-form.php:36
 msgid "Please fill in your name, a phone number, and a short description of what you're looking for."
 msgstr ""
 
-#: template-parts/contact-form.php:35
+#: template-parts/contact-form.php:37
 msgid "Please fill in your name, a valid email address, and a message."
 msgstr ""
 
-#: template-parts/contact-form.php:37
+#: template-parts/contact-form.php:39
 msgid "Sorry, your message couldn't be sent. Please try again or call instead."
 msgstr ""
 
-#: template-parts/contact-form.php:38
-msgid "Sorry, something went wrong with the form. Please reload the page and try again, or call instead."
+#: template-parts/contact-form.php:40
+msgid "Sorry, something went wrong with the form. Please try again, or call instead."
 msgstr ""
 
-#: template-parts/contact-form.php:44
+#: template-parts/contact-form.php:46
 #, php-format
 msgid "You've sent several messages in a short time. Please wait about 10 minutes and try again, or call %s."
 msgstr ""
 
-#: template-parts/contact-form.php:45
+#: template-parts/contact-form.php:47
 msgid "You've sent several messages in a short time. Please wait about 10 minutes and try again."
 msgstr ""
 
-#: template-parts/contact-form.php:52
+#: template-parts/contact-form.php:54
 #, php-format
 msgid "Sorry, we couldn't confirm this message came from a person, so it wasn't sent. Please try again, or call %s."
 msgstr ""
 
-#: template-parts/contact-form.php:53
+#: template-parts/contact-form.php:55
 msgid "Sorry, we couldn't confirm this message came from a person, so it wasn't sent. Please try again."
 msgstr ""
 
-#: template-parts/contact-form.php:96
+#: template-parts/contact-form.php:66
+msgid "What you wrote is still in the form."
+msgstr ""
+
+#: template-parts/contact-form.php:104
 msgid "Phone (optional)"
 msgstr ""
 
-#: template-parts/contact-form.php:103
+#: template-parts/contact-form.php:111
 msgid "Briefly, what are you looking for?"
 msgstr ""
 
-#: template-parts/contact-form.php:103
+#: template-parts/contact-form.php:111
 msgid "How can I help?"
 msgstr ""
 
-#: template-parts/contact-form.php:111
+#: template-parts/contact-form.php:119
 msgid "* Required"
 msgstr ""
 
-#: template-parts/contact-form.php:113
+#: template-parts/contact-form.php:121
 msgid "Send request"
 msgstr ""
 
-#: template-parts/contact-form.php:113
+#: template-parts/contact-form.php:121
 msgid "Send message"
 msgstr ""
 
@@ -1002,20 +1010,20 @@ msgstr ""
 msgid "Crisis resources"
 msgstr ""
 
-#: template-parts/home/about.php:23
+#: template-parts/homebout.php:23
 msgid "Meet your therapist"
 msgstr ""
 
-#: template-parts/home/about.php:30
-#: template-parts/home/about.php:31
+#: template-parts/homebout.php:30
+#: template-parts/homebout.php:31
 msgid "Continue reading"
 msgstr ""
 
-#: template-parts/home/about.php:30
+#: template-parts/homebout.php:30
 msgid "Show less"
 msgstr ""
 
-#: template-parts/home/about.php:35
+#: template-parts/homebout.php:35
 msgid "More about my approach"
 msgstr ""
 
@@ -1072,7 +1080,7 @@ msgid "View all services"
 msgstr ""
 
 #. translators: 1: service title, 2: new position, 3: total services
-#: assets/js/admin-service-order.js:29
+#: ssets/jsdmin-service-order.js:29
 #, js-format
 msgid "%1$s moved to position %2$d of %3$d."
 msgstr ""

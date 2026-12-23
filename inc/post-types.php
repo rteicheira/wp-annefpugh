@@ -43,13 +43,15 @@ function annefpugh_register_service_post_type() {
 add_action( 'init', 'annefpugh_register_service_post_type' );
 
 /**
- * Services in display order. $limit of -1 returns all.
+ * Services in display order. $limit of -1 returns all. Password-protected ones
+ * are left out: they have no page of their own where a password could be entered.
  */
 function annefpugh_get_services( $limit = -1 ) {
 	return get_posts(
 		array(
 			'post_type'      => 'annefpugh_service',
 			'post_status'    => 'publish',
+			'has_password'   => false,
 			'posts_per_page' => $limit,
 			'orderby'        => array(
 				'menu_order' => 'ASC',

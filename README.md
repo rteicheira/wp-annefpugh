@@ -61,7 +61,7 @@ template-parts/
   content/                    page, service-card, none
 assets/css/main.css           All front-end styles
 assets/css/admin.css          Practice Info screen, Dashboard box, Change Order screen
-assets/js/                    navigation, call-back toggle, homepage bio "Continue reading", service overlays,
+assets/js/                    navigation, call-back toggle, contact forms (keep the text after an error), homepage bio "Continue reading", service overlays,
                               admin screens (the Turnstile/reCAPTCHA loader is in inc/site-guard/js/)
 languages/annefpugh.pot       Translation template; Site Guard has its own (regenerate:
                               wp i18n make-pot . languages/annefpugh.pot --exclude=inc/site-guard)
@@ -106,7 +106,7 @@ screenshot.png                Appearance → Themes thumbnail
 
 ## Accessibility
 
-- Skip link, landmark regions, one `h1` per page, labelled `nav`/`section` regions.
+- Skip link, landmark regions, one `h1` per page, labeled `nav`/`section` regions.
 - Keyboard-operable mobile menu (`aria-expanded`, Escape closes it and returns focus to the toggle). It also closes when a menu link is followed (so same-page links don't leave it covering the section) or on a click outside it.
 - Visible focus outlines everywhere, at least 3:1 against whatever background they're on (footer and crisis bar included); form field borders 3.9:1; touch targets of at least 44px.
 - **Automatic contrast:** pick any colors. For each area (page, alternate sections, header, cards/forms, footer), the theme checks every text, heading, link, and focus-ring color against that area's background and darkens or lightens it, keeping the hue, until it meets WCAG AA (4.5:1 for text, 3:1 for focus rings). Button, footer, and hero text are set to white or near-black. Tested against deliberately bad combinations: all 15 pairings pass every time.
@@ -121,6 +121,8 @@ screenshot.png                Appearance → Themes thumbnail
 - All crisis wording is editable under Customize → Practice Theme Options → Crisis & Safety: the top bar, the footer heading, the footer resources (one per line; may include HTML links like `<a href="https://988lifeline.org">988lifeline.org</a>` plus bold/italics, and everything else is stripped), the footer note, and the contact form's safety note. Phone numbers typed there (988, 911, 741741, or full numbers like (555) 123-4567) become tap-to-call or tap-to-text links automatically. A field left blank shows the default wording, so crisis information can't be emptied out by accident.
 - Two forms share one template (`template-parts/contact-form.php`) and one handler: the full form on the Contact page (name, email, optional phone, message), and a short call-back form in the homepage/Services "Ready to take the first step?" section (name, phone, what they're looking for). That section's button text and an optional **Call-back button link** are under Customize → Homepage: Sections. If a link is set (e.g. an online booking page), the button opens it in a new tab instead of showing the form. Both send to the email under **Practice Info**, falling back to the site admin email if none is set.
 - **Spam protection and hardening come from Site Guard** (`inc/site-guard/`, see *Site Guard* below): both forms get a honeypot, a signed timestamp, a rate limit (5 per visitor per 10 minutes) and a link check (more than 2 links: delivered with **[Possible spam]** in the subject). Optional Cloudflare Turnstile or Google reCAPTCHA is under **Settings → Spam Protection**; if the check can't run, the message is still delivered with **[Unverified]** in the subject.
+- **After an error, the visitor's text is put back in the form** (`assets/js/contact-form.js`). It's kept only in that browser tab and removed once the message is sent, when the tab closes, or the next time the form loads after 30 minutes.
+- Password-protected services aren't shown on the website. They stay in Services → Change Order, marked as protected.
 - Field lengths are enforced on the server, and failed emails are logged to the PHP error log.
 - The contact forms ask visitors not to send sensitive health details. It sends via `wp_mail()` and stores nothing in the database. It's not a HIPAA-compliant intake — use a proper client portal for that.
 - No external fonts or scripts are loaded, so visitors' data isn't sent to third parties. The one exception is Turnstile or reCAPTCHA, if you turn it on (see above).
@@ -148,3 +150,16 @@ add_theme_support( 'site-guard', array(
 - **With Wordfence active,** log-in security is left to Wordfence; the contact forms stay protected.
 - **Adding a form:** follow "Adding a form" in the Site Guard README.
 - **The honeypot and captcha styles** are in `assets/css/main.css` (`.site-guard-hp`, `.site-guard-captcha`).
+
+## Cloudflare security headers (live site)
+
+WP-Optimize's saved pages don't get the headers the theme sends, so a Cloudflare **Transform Rule** sets them on every public page (Rules → Transform Rules → Modify Response Header → "Security headers for HTML pages", added 2026-12-23). It skips `/wp-admin/` and `/wp-login.php`, where plugins may load other things.
+
+- **Filter:** `http.response.content_type.media_type eq "text/html" and not starts_with(http.request.uri.path, "/wp-admin/") and http.request.uri.path ne "/wp-login.php"`
+- **Headers,** each with **Set static** (not Add, which sends a second copy): `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, and this `Content-Security-Policy`:
+
+  ```
+  default-src 'self'; script-src 'self' 'unsafe-inline' https://app.termly.io https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://s.w.org; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://app.termly.io https://us.consent.api.termly.io https://static.cloudflareinsights.com https://cloudflareinsights.com; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
+  ```
+
+**Before adding anything from another site** (a map, video, booking widget, outside font or analytics), add its address to the policy, or browsers will block it. Ordinary links are not affected. The policy allows Termly (cookie banner), Cloudflare Turnstile and Cloudflare Insights.

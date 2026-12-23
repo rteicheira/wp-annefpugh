@@ -53,7 +53,7 @@ function annefpugh_output_schema() {
 
 /**
  * Turn the free-text office address into a schema.org PostalAddress.
- * Recognises a last line like "Berkeley, CA 94707" (or "City, ST, 12345");
+ * Recognizes a last line like "Berkeley, CA 94707" (or "City, ST, 12345");
  * anything else is kept whole as the street address.
  */
 function annefpugh_schema_address( $address ) {

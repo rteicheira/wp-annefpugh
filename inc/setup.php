@@ -55,6 +55,8 @@ function annefpugh_assets() {
 	wp_register_script( 'annefpugh-service-dialogs', $uri . '/assets/js/service-dialogs.js', array(), annefpugh_asset_version( 'assets/js/service-dialogs.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 	// Registered here, enqueued by template-parts/home/cta.php only on pages that show it.
 	wp_register_script( 'annefpugh-callback-toggle', $uri . '/assets/js/callback-toggle.js', array(), annefpugh_asset_version( 'assets/js/callback-toggle.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+	// Registered here, enqueued by template-parts/contact-form.php (keeps the text after an error).
+	wp_register_script( 'annefpugh-contact-form', $uri . '/assets/js/contact-form.js', array(), annefpugh_asset_version( 'assets/js/contact-form.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
 add_action( 'wp_enqueue_scripts', 'annefpugh_assets' );
 

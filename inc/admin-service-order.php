@@ -93,6 +93,9 @@ function annefpugh_render_service_order_page() {
 								<?php if ( 'publish' !== $service->post_status ) : ?>
 									<span class="afp-order-item__status">— <?php echo esc_html( get_post_status_object( $service->post_status )->label ); ?></span>
 								<?php endif; ?>
+								<?php if ( '' !== $service->post_password ) : ?>
+									<span class="afp-order-item__status">— <?php esc_html_e( 'Password protected (not shown on the website)', 'annefpugh' ); ?></span>
+								<?php endif; ?>
 							</span>
 							<span class="afp-order-item__buttons">
 								<?php /* translators: %s: service title */ ?>
