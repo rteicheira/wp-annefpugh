@@ -1,13 +1,22 @@
 # Single Provider Therapy — WordPress theme
 
+>[!IMPORTANT]
+> **I do not currently plan to publish this theme to the official WordPress theme repository.** If you find it there, it wasn't published by me.
+
 A warm, accessible WordPress theme for a single-provider therapy practice. You set everything from the dashboard: colors, images, practice details, and services. No code changes needed.
 
 [![CodeQL](https://github.com/rteicheira/wp-annefpugh/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/rteicheira/wp-annefpugh/actions/workflows/github-code-scanning/codeql) [![PHPMD](https://github.com/rteicheira/wp-annefpugh/actions/workflows/phpmd.yml/badge.svg)](https://github.com/rteicheira/wp-annefpugh/actions/workflows/phpmd.yml)
 
 ## Requirements
 
-- WordPress 6.2 or later. Tested up to WordPress 7.2.
-- PHP 7.4 or later. Runs on PHP 8.3 on the dev site; the code passes a syntax check on PHP 7.4 through 8.6.
+> [!important]
+> **Minimum Requirements:** ![Static Badge](https://img.shields.io/badge/WordPress-v._6.2%2B-green) ![Static Badge](https://img.shields.io/badge/PHP-v._7.4-blue) ![Static Badge](https://img.shields.io/badge/MySQL_/_MariaDB-v._5.7_/_10.3_-blue)
+>
+> **Recommended Requirements:** ![Static Badge](https://img.shields.io/badge/WordPress-v._7.2%2B-green) ![Static Badge](https://img.shields.io/badge/PHP-v._8.3%2B-blue) ![Static Badge](https://img.shields.io/badge/MySQL_/_MariaDB-v._8.0_/_10.6_-blue)
+>
+> Tested with WordPress 7.2 on PHP 7.4 through 8.6.
+
+![Preview Screenshot](screenshot.png)
 
 ## Site structure (5 pages + legal)
 
@@ -25,7 +34,7 @@ A warm, accessible WordPress theme for a single-provider therapy practice. You s
 ```text
 style.css                     Theme header (version, requirements, Tested up to)
 LICENSE                       GPL v3
-functions.php                 Loads inc/*
+functions.php                 Site Guard settings, loads inc/*
 header.php / footer.php       Site shell (skip link, crisis bar, nav / crisis notice, practice info, links)
 front-page.php                Homepage (template parts only, no post loop)
 page.php / index.php / 404.php
@@ -53,10 +62,12 @@ template-parts/
 assets/css/main.css           All front-end styles
 assets/css/admin.css          Practice Info screen, Dashboard box, Change Order screen
 assets/js/                    navigation, call-back toggle, homepage bio "Continue reading", service overlays,
-                              Turnstile/reCAPTCHA loader, admin screens
-languages/annefpugh.pot       Translation template (regenerate: wp i18n make-pot . languages/annefpugh.pot)
+                              admin screens (the Turnstile/reCAPTCHA loader is in inc/site-guard/js/)
+languages/annefpugh.pot       Translation template; Site Guard has its own (regenerate:
+                              wp i18n make-pot . languages/annefpugh.pot --exclude=inc/site-guard)
 screenshot.png                Appearance → Themes thumbnail
-audits/                       Code reviews: not in git and never deployed (the deploy script excludes it)
+.audits/                      Local code reviews: ignored by git and never deployed
+.github/workflows/phpmd.yml   PHPMD check on GitHub (the CodeQL badge uses GitHub's default code scanning)
 ```
 
 ## Setup
@@ -124,11 +135,13 @@ audits/                       Code reviews: not in git and never deployed (the d
 add_theme_support( 'site-guard', array(
 	'blog'          => false,                       // category/tag/date archives 404, feeds → home
 	'comments'      => false,                       // comments closed everywhere
+	// 'registration' is left at its default (false): nobody can sign up for an account
 	'legacy_option' => 'annefpugh_spam_protection', // keys saved before Site Guard are copied over once
 ) );
 ```
 
 - **Spam protection** on both contact forms, the login and password-reset forms, and page passwords. Locked out? Add `define( 'SITE_GUARD_SPAM_PROTECTION_OFF', true );` to `wp-config.php`.
+- **No sign-ups:** account registration stays off, whatever Settings → General says.
 - **Hardening:** XML-RPC off, pingbacks and trackbacks off, application passwords off, usernames private (author pages 404), security headers (X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS on HTTPS), no WordPress version in the page.
 - **Site search** is on: **Settings → Reading → Site search**. Results use `search.php`. Turning it off makes searches 404 and hides search boxes.
 - **Behind Cloudflare,** the visitor's real IP is detected automatically for rate limits.
