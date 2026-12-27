@@ -1,14 +1,21 @@
 /*
-Theme Name: Single Provider Therapy
-Theme URI:
-Author: Russ Teicheira
-Author URI:
+Theme Name:  Single Provider Therapy
+Theme URI:   https://github.com/rteicheira/wp-annefpugh
+Author:      Russ Teicheira (RT Information Technology)
+Author URI:  https://russteicheira.net
 Description: Warm, accessible theme for a single-provider therapy practice. Up to five core pages (Home, About, Services, Fees & FAQ, Contact) plus legal pages. Colors, images, practice details, and services are all editable from the Customizer and dashboard. Includes 988/911 crisis information site-wide.
-Version: 1.1.0
+Version:     1.1.0
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-License: GNU General Public License v3 or later
-License URI: https://www.gnu.org/licenses/gpl-3.0.html
+License:     GNU General Public License v3
+License URI: http://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: annefpugh
+Tags:        healthcare, responsive, accessible, warm, professional, crisis support, WCAG 2.1 AA
 */
+
+/*
+ * This file intentionally left minimal.
+ * All styles live in assets/css/main.css, enqueued via functions.php.
+ * WordPress requires this file to exist with the theme header above.
+ */
