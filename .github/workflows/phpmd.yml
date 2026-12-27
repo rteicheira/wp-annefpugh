@@ -64,4 +64,4 @@ jobs:
         with:
           sarif_file: .github/workflows/phpmd-results.sarif
           wait-for-processing: true
-          checkout_path: /home/runner/work/wp-cs-theme/wp-cs-theme
+          checkout_path: /home/runner/work/wp-annefpugh/wp-annefpugh
