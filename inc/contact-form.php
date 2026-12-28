@@ -25,6 +25,30 @@ function annefpugh_contact_limits() {
 	);
 }
 
+/**
+ * What a phone number may look like: 7 to 15 digits with the usual spaces and
+ * punctuation (also the invisible marks phones add when a number is pasted),
+ * then an optional extension: "x12", "ext. 12". No other letters.
+ *
+ * Used here and as the field's pattern attribute, so it has to work in both
+ * PHP (with the "u" flag) and browsers.
+ */
+function annefpugh_contact_phone_pattern() {
+	$between = '[+\(\)\.\/\p{Pd}\p{Zs}\p{Cf}]*';
+	return '(?:' . $between . '[0-9]){7,15}' . $between . '(?:(?:[xX]|[eE][xX][tT](?:[eE][nN][sS][iI][oO][nN])?)\.?\p{Zs}*[0-9]{1,6}\p{Zs}*)?';
+}
+
+/**
+ * What to say when the phone number is wrong.
+ *
+ * @param bool $quick The call-back form, where the phone number is required.
+ */
+function annefpugh_contact_phone_message( $quick ) {
+	return $quick
+		? __( 'Please enter a full phone number using numbers only, such as (555) 123-4567.', 'annefpugh' )
+		: __( 'Please enter a full phone number using numbers only, such as (555) 123-4567, or leave it blank.', 'annefpugh' );
+}
+
 function annefpugh_contact_redirect( $status, $base, $form_id ) {
 	wp_safe_redirect(
 		add_query_arg(
@@ -77,13 +101,16 @@ function annefpugh_handle_contact_form() {
 	$message = sanitize_textarea_field( annefpugh_contact_field( 'annefpugh_message' ) );
 	// phpcs:enable
 
-	$phone_ok = strlen( preg_replace( '/\D/', '', $phone ) ) >= 7;
+	$phone_ok = (bool) preg_match( '~^' . annefpugh_contact_phone_pattern() . '$~Du', $phone );
 	$email_ok = (bool) is_email( $email );
 	// Quick form: phone is the way to reply. Full form: email is.
-	$reachable = $quick ? $phone_ok : $email_ok;
+	$reachable = $quick ? '' !== $phone : $email_ok;
 
 	if ( '' === $name || '' === $message || ! $reachable ) {
 		annefpugh_contact_redirect( 'invalid', $base, $form_id );
+	}
+	if ( '' !== $phone && ! $phone_ok ) { // Also when it's optional: a mistyped number is no use to anyone.
+		annefpugh_contact_redirect( 'phone', $base, $form_id );
 	}
 
 	// 3. Send.

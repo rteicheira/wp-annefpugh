@@ -36,6 +36,7 @@ $annefpugh_messages = array(
 			? __( 'Please fill in your name, a phone number, and a short description of what you\'re looking for.', 'annefpugh' )
 			: __( 'Please fill in your name, a valid email address, and a message.', 'annefpugh' ),
 	),
+	'phone'   => array( 'error', 'alert', annefpugh_contact_phone_message( $annefpugh_quick ) ),
 	'error'   => array( 'error', 'alert', __( 'Sorry, your message couldn\'t be sent. Please try again or call instead.', 'annefpugh' ) ),
 	'expired' => array( 'error', 'alert', __( 'Sorry, something went wrong with the form. Please try again, or call instead.', 'annefpugh' ) ),
 	'busy'    => array(
@@ -89,7 +90,7 @@ $annefpugh_messages = array(
 			<?php if ( $annefpugh_quick ) : ?>
 				<div class="form-field">
 					<label for="<?php echo esc_attr( $annefpugh_field( 'phone' ) ); ?>"><?php esc_html_e( 'Phone', 'annefpugh' ); ?> <span aria-hidden="true">*</span></label>
-					<input type="tel" id="<?php echo esc_attr( $annefpugh_field( 'phone' ) ); ?>" name="annefpugh_phone" autocomplete="tel" required aria-required="true" maxlength="30">
+					<input type="tel" id="<?php echo esc_attr( $annefpugh_field( 'phone' ) ); ?>" name="annefpugh_phone" autocomplete="tel" required aria-required="true" maxlength="30" pattern="<?php echo esc_attr( annefpugh_contact_phone_pattern() ); ?>" data-invalid="<?php echo esc_attr( annefpugh_contact_phone_message( $annefpugh_quick ) ); ?>">
 				</div>
 			<?php else : ?>
 				<div class="form-field">
@@ -102,7 +103,7 @@ $annefpugh_messages = array(
 		<?php if ( ! $annefpugh_quick ) : ?>
 			<div class="form-field">
 				<label for="<?php echo esc_attr( $annefpugh_field( 'phone' ) ); ?>"><?php esc_html_e( 'Phone (optional)', 'annefpugh' ); ?></label>
-				<input type="tel" id="<?php echo esc_attr( $annefpugh_field( 'phone' ) ); ?>" name="annefpugh_phone" autocomplete="tel" maxlength="30">
+				<input type="tel" id="<?php echo esc_attr( $annefpugh_field( 'phone' ) ); ?>" name="annefpugh_phone" autocomplete="tel" maxlength="30" pattern="<?php echo esc_attr( annefpugh_contact_phone_pattern() ); ?>" data-invalid="<?php echo esc_attr( annefpugh_contact_phone_message( $annefpugh_quick ) ); ?>">
 			</div>
 		<?php endif; ?>
 

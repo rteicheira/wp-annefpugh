@@ -24,6 +24,18 @@
 		if ( ! form ) {
 			return;
 		}
+		// A wrong phone number: say what's needed, not the browser's "match the requested format".
+		const phone = form.elements.annefpugh_phone;
+		if ( phone && phone.dataset.invalid ) {
+			const check = () => {
+				phone.setCustomValidity( '' );
+				phone.setCustomValidity( phone.validity.patternMismatch ? phone.dataset.invalid : '' );
+			};
+			phone.addEventListener( 'input', check );
+			phone.addEventListener( 'change', check ); // Autofill.
+			form.querySelectorAll( '[type="submit"]' ).forEach( ( button ) => button.addEventListener( 'click', check ) );
+		}
+
 		const key = 'annefpugh-' + wrap.id;
 		const inputs = FIELDS.map( ( name ) => form.elements[ name ] ).filter( Boolean );
 		const forget = () => attempt( () => window.sessionStorage.removeItem( key ) );
