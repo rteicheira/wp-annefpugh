@@ -259,7 +259,6 @@ screenshot.png                Appearance → Themes thumbnail
 
 ## License
 
-Theme licensed under [GNU General Public License v3](LICENSE).
-Site Guard is licensed under GNU General Public License v3.
+Theme licensed under [GNU General Public License v3](LICENSE). Site Guard is licensed under GNU General Public License v3.
 
 Developed by [Russ Teicheira](https://russteicheira.net).
