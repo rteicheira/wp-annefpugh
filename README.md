@@ -3,33 +3,209 @@
 >[!IMPORTANT]
 > **I do not currently plan to publish this theme to the official WordPress theme repository.** If you find it there, it wasn't published by me.
 
+[![CodeQL](https://github.com/rteicheira/wp-annefpugh/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/rteicheira/wp-annefpugh/actions/workflows/github-code-scanning/codeql) [![PHPMD](https://github.com/rteicheira/wp-annefpugh/actions/workflows/phpmd.yml/badge.svg)](https://github.com/rteicheira/wp-annefpugh/actions/workflows/phpmd.yml) ![Static Badge](https://img.shields.io/badge/License-GPL_v3-lightgrey)
+
 A warm, accessible WordPress theme for a single-provider therapy practice. You set everything from the dashboard: colors, images, practice details, and services. No code changes needed.
 
-[![CodeQL](https://github.com/rteicheira/wp-annefpugh/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/rteicheira/wp-annefpugh/actions/workflows/github-code-scanning/codeql) [![PHPMD](https://github.com/rteicheira/wp-annefpugh/actions/workflows/phpmd.yml/badge.svg)](https://github.com/rteicheira/wp-annefpugh/actions/workflows/phpmd.yml)
+It's hand-built, with no page builder, no required plugins, and no outside fonts or scripts unless you turn on the optional spam check.
+
+![Preview of the theme's design](screenshot.png)
+
+> [!NOTE]
+> This theme is designed for one therapist, not a group practice. It has no blog. The name, services, and contact details in the picture are samples.
+
+**Contents:** [Features](#features) · [Requirements](#requirements) · [Installation](#installation) · [Page templates](#page-templates) · [Editing guide](#editing-guide) · [Accessibility](#accessibility) · [Security and privacy](#security-and-privacy) · [Cloudflare and hosting](#cloudflare-and-hosting) · [Development](#development) · [License](#license)
+
+## Features
+
+**Pages and content**
+
+- **Homepage** with a hero, an introduction to the therapist, services, practice details, and a closing call to action.
+- **Services** with an image, a short summary, and a full description. Longer ones open in an overlay on the homepage.
+- **Drag-and-drop service order,** with Move up and Move down buttons as well.
+- **Welcome card** that fills any gap in the services grid and invites visitors to reach out.
+
+**Practice information**
+
+- **Practice Info screen** for the name, photo, introduction, phone, address, hours, fees, insurance, and license. Each field has an example and a line of help.
+- **Contact form** and a short **call-back form.** Both email the practice, and messages aren't saved in the database.
+- **Private email option** that keeps the address off the website while the forms still reach it.
+- **Crisis information on every page:** an optional bar above the header and a permanent notice in the footer, with tap-to-call and tap-to-text numbers.
+
+**Design**
+
+- **Nine theme colors** and the page background, set in the Customizer.
+- **Automatic contrast:** text, links, and buttons adjust to stay readable on the colors you pick.
+- **Responsive layout** with a mobile menu.
+- **Page banners:** a page's featured image appears behind its title.
+
+**Built in**
+
+- **Site Guard:** spam protection and WordPress hardening, with no plugin needed.
+- **Structured data** that describes the practice to search engines. It's skipped when a major SEO plugin is active.
 
 ## Requirements
 
-> [!important]
-> **Minimum Requirements:** ![Static Badge](https://img.shields.io/badge/WordPress-v._6.2%2B-green) ![Static Badge](https://img.shields.io/badge/PHP-v._7.4-blue) ![Static Badge](https://img.shields.io/badge/MySQL_/_MariaDB-v._5.7_/_10.3_-blue)
->
-> **Recommended Requirements:** ![Static Badge](https://img.shields.io/badge/WordPress-v._7.2%2B-green) ![Static Badge](https://img.shields.io/badge/PHP-v._8.3%2B-blue) ![Static Badge](https://img.shields.io/badge/MySQL_/_MariaDB-v._8.0_/_10.6_-blue)
->
-> Tested with WordPress 7.2 on PHP 7.4 through 8.6.
+**Minimum Requirements:** ![Static Badge](https://img.shields.io/badge/WordPress-v._6.2%2B-green) ![Static Badge](https://img.shields.io/badge/PHP-v._7.4%2B-blue) ![Static Badge](https://img.shields.io/badge/MySQL_/_MariaDB-v._5.7_/_10.3_-blue)
 
-![Preview Screenshot](screenshot.png)
+**Recommended Requirements:** ![Static Badge](https://img.shields.io/badge/WordPress-v._7.2%2B-green) ![Static Badge](https://img.shields.io/badge/PHP-v._8.3%2B-blue) ![Static Badge](https://img.shields.io/badge/MySQL_/_MariaDB-v._8.0_/_10.6_-blue)
 
-## Site structure (5 pages + legal)
+## Installation
 
-| Page | Template | Purpose |
+1. Put the theme in its own folder under `wp-content/themes/`, then activate it under **Appearance → Themes**.
+2. **Create the pages:** Home, About, Services, Fees & FAQ, Contact, and your legal pages. Give Services and Contact their templates (see [Page templates](#page-templates)).
+3. **Settings → Reading:** set "Your homepage displays" to a static page and choose Home.
+4. **Practice Info:** enter your name, photo, contact details, hours, and fees.
+5. **Services:** add one entry for each service.
+6. **Appearance → Customize:** set the logo, colors, hero, and crisis information. Under **Practice Theme Options → Page Links,** choose your About, Services, and Contact pages, because buttons across the site use them.
+7. **Appearance → Menus:** create menus and assign them to Primary Menu, Footer Quick Links, and Footer Legal Links.
+8. **Settings → Spam Protection** (optional): add Cloudflare Turnstile or Google reCAPTCHA keys.
+
+Send a test message before launch. The forms use WordPress's own mail function, so the server must be able to send email.
+
+## Page templates
+
+Choose a template in the page editor's **Template** setting.
+
+| Page | Template | What it shows |
 |---|---|---|
-| Home | `front-page.php` (automatic) | Hero, meet the therapist, services grid, practice details, closing call to action |
-| About | Default | Full bio, approach, credentials |
-| Services | **Services** | Intro text, then every service with its image, title, and full description |
-| Fees & FAQ | Default | Rates, insurance, what to expect |
-| Contact | **Contact** | Contact form + phone/email/office/hours |
-| Privacy Policy, Terms of Service, Cookie Policy, etc. | Default | Legal pages — linked from the footer |
+| Home | Automatic | Hero, meet the therapist, services, practice details, closing call to action |
+| About | Default | Full bio, approach, and credentials |
+| Services | **Services** | Your introduction, then every service with its image and full description |
+| Fees & FAQ | Default | Rates, insurance, and what to expect |
+| Contact | **Contact** | The contact form beside your phone, email, office, and hours |
+| Privacy Policy and other legal pages | Default | Linked from the footer |
 
-## File layout
+## Editing guide
+
+<details>
+<summary><strong>Practice Info</strong></summary>
+
+**Practice Info** is just below Dashboard in the admin menu. You can also reach it from "Edit Practice Info" in the toolbar and the "Update your website" box on the Dashboard.
+
+- **Introduction:** supports bold, italics, links, and lists.
+- **Insurance:** can include links, bold, and italics. Other HTML is removed.
+- **Don't show my email address on the website:** removes the address from the footer and Contact page. Form messages are still sent to it.
+- **Where messages go:** the email address entered here. If it's blank, they go to the site's administration email.
+
+</details>
+
+<details>
+<summary><strong>Services</strong></summary>
+
+- **Title:** the service name.
+- **Featured image:** the service's picture.
+- **Excerpt:** the short summary on the homepage card. Without one, the card shows the first 28 words of the description.
+- **Content:** the full description on the Services page. When it says more than the card, the card gets a **Read more** button.
+
+**Order:** go to **Services → Change Order**, drag the services or use the Move buttons, then click **Save order**. New services go at the end.
+
+**Homepage grid:** one, two, or three columns, depending on the screen. If the last row has a gap, the **welcome card** fills it. You can edit it or turn it off under **Customize → Practice Theme Options → Homepage: Sections**.
+
+**Password-protected services** aren't shown on the website. They stay in Change Order, marked as protected.
+
+</details>
+
+<details>
+<summary><strong>Contact and call-back forms</strong></summary>
+
+- **Contact page form:** name, email, optional phone, and a message.
+- **Call-back form:** name, phone, and what they're looking for. It opens from the "Ready to take the first step?" section on the homepage and Services page.
+- **Online booking:** add a **Call-back button link** under **Customize → Practice Theme Options → Homepage: Sections**, and the button opens your booking page in a new tab instead.
+- **After an error,** what the visitor typed is put back. It's kept only in that browser tab.
+
+The forms ask visitors not to send sensitive health details, because **they aren't a HIPAA-compliant channel**. Use a client portal for that.
+
+</details>
+
+<details>
+<summary><strong>Appearance → Customize</strong></summary>
+
+| Section | What it controls |
+|---|---|
+| Site Identity | Site title, logo, and site icon |
+| Colors | Page background, nine theme colors, and the hero overlay strength |
+| Background Image | Optional background for the whole site |
+| Practice Theme Options → Homepage: Hero | Hero photo, headline, and button |
+| Practice Theme Options → Homepage: Sections | Header button, services, welcome card, and closing call to action |
+| Practice Theme Options → Crisis & Safety | The bar above the header, the footer notice, and the forms' safety note |
+| Practice Theme Options → Footer | The website credit at the bottom of each page |
+| Practice Theme Options → Page Links | Which pages the site's buttons go to |
+
+**Crisis wording:** put one resource per line. Links, bold, and italics are allowed, and phone numbers become tap-to-call links automatically. The footer notice can't be turned off, and a blank field shows the standard wording.
+
+</details>
+
+<details>
+<summary><strong>Images</strong></summary>
+
+| Image | Where to change it |
+|---|---|
+| Logo | Customize → Site Identity |
+| Site background | Customize → Background Image |
+| Homepage hero | Customize → Practice Theme Options → Homepage: Hero |
+| Therapist photo (and its description) | Practice Info |
+| Service images | Services → edit service → Featured image |
+| Interior page banners | Edit page → Featured image (shown behind the page title) |
+
+</details>
+
+## Accessibility
+
+The theme is designed to meet WCAG 2.1 AA.
+
+- Skip link, landmark regions, one `h1` per page, labeled `nav`/`section` regions.
+- Keyboard-operable mobile menu (`aria-expanded`, Escape closes it and returns focus to the toggle). It also closes when a menu link is followed (so same-page links don't leave it covering the section) or on a click outside it.
+- Visible focus outlines everywhere, at least 3:1 against whatever background they're on (footer and crisis bar included); form field borders 3.9:1; touch targets of at least 44px.
+- **Automatic contrast:** pick any colors. For each area (page, alternate sections, header, cards/forms, footer), the theme checks every text, heading, link, and focus-ring color against that area's background and darkens or lightens it, keeping the hue, until it meets WCAG AA (4.5:1 for text, 3:1 for focus rings). Button, footer, and hero text are set to white or near-black. Tested against deliberately bad combinations: all 15 pairings pass every time.
+- Keep the hero overlay at 40% or higher when using a photo.
+- `prefers-reduced-motion` is respected.
+- Form fields have visible labels, `autocomplete` hints, and required-field markers; status messages are announced.
+
+## Security and privacy
+
+Hardening and spam protection come from **Site Guard** in [`inc/site-guard/`](inc/site-guard/). Its [README](inc/site-guard/README.md) covers every setting.
+
+- **Forms:** a honeypot, a signed timestamp, rate limits, and a link check, plus optional Turnstile or reCAPTCHA. Doubtful messages are delivered with **[Possible spam]** or **[Unverified]** in the subject, not dropped.
+- **Form limit:** 5 messages per visitor every 10 minutes.
+- **Hardening:** XML-RPC, pingbacks, trackbacks, and application passwords are off. Usernames stay private, and security headers are sent.
+- **Comments and sign-ups are off,** and there are no blog archives or feeds.
+- **Site search** can be turned off under **Settings → Reading**.
+- **With Wordfence active,** log-in security is left to Wordfence. The forms stay protected.
+- **Outside requests:** none, unless you turn on Turnstile or reCAPTCHA.
+
+**Locked out of the login page by the spam check?** Add this line to `wp-config.php`, log in, fix the settings, then remove it:
+
+```php
+define( 'SITE_GUARD_SPAM_PROTECTION_OFF', true );
+```
+
+## Cloudflare and hosting
+
+These notes describe how the live site is set up. Other sites can skip them.
+
+<details>
+<summary><strong>Security headers set at Cloudflare</strong></summary>
+
+WP-Optimize's saved pages don't get the headers the theme sends, so a Cloudflare **Transform Rule** sets them on every public page (Rules → Transform Rules → Modify Response Header → "Security headers for HTML pages", added 2026-12-23). It skips `/wp-admin/` and `/wp-login.php`, where plugins may load other things.
+
+- **Filter:** `http.response.content_type.media_type eq "text/html" and not starts_with(http.request.uri.path, "/wp-admin/") and http.request.uri.path ne "/wp-login.php"`
+- **Headers,** each with **Set static** (not Add, which sends a second copy): `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, and this `Content-Security-Policy`:
+
+  ```
+  default-src 'self'; script-src 'self' 'unsafe-inline' https://app.termly.io https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://s.w.org; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://app.termly.io https://us.consent.api.termly.io https://static.cloudflareinsights.com https://cloudflareinsights.com; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
+  ```
+
+**Before adding anything from another site** (a map, video, booking widget, outside font or analytics), add its address to the policy, or browsers will block it. Ordinary links are not affected. The policy allows Termly (cookie banner), Cloudflare Turnstile and Cloudflare Insights.
+
+</details>
+
+## Development
+
+Edit the PHP, CSS, and JavaScript files directly; nothing needs compiling.
+
+<details>
+<summary><strong>File layout</strong></summary>
 
 ```text
 style.css                     Theme header (version, requirements, Tested up to)
@@ -51,7 +227,7 @@ inc/
   admin-service-order.php     Services → Change Order (drag-and-drop + Move up/down)
   custom-css.php              Customizer colors → contrast-checked CSS custom properties
   contact-form.php            Contact form handler (uses Site Guard's form guard; sends with wp_mail)
-  site-guard/                 Site Guard: hardening + spam protection, identical in every theme (see "Site Guard" below; don't edit here)
+  site-guard/                 Site Guard: hardening + spam protection, identical in every theme (don't edit here)
   schema.php                  MedicalBusiness JSON-LD (skipped if an SEO plugin is active)
 template-parts/
   crisis-bar.php              Optional 988/911 bar above the header
@@ -70,96 +246,20 @@ screenshot.png                Appearance → Themes thumbnail
 .github/workflows/phpmd.yml   PHPMD check on GitHub (the CodeQL badge uses GitHub's default code scanning)
 ```
 
-## Setup
+</details>
 
-1. Activate the theme.
-2. **Create the pages:** Home, About, Services (template: *Services*), Fees & FAQ, Contact (template: *Contact*), plus your legal pages.
-3. **Settings → Reading:** set "Your homepage displays" to *A static page* → Home.
-4. **Services** (left admin menu): add one entry per service:
-   - *Title* is the service name.
-   - *Featured image* is the service image.
-   - *Excerpt* is the short summary on the homepage card. Without one, the card shows the first 28 words of the content.
-   - When the full description says more than the card, the card gets a **Read more** button that opens the whole description in an overlay.
-   - The homepage grid is 1 / 2 / 3 columns (phone / tablet / desktop). If the services don't fill the last row, the gap is filled by a **welcome card** ("Not sure where to start?" plus a button). It's sized to the gap at each screen size and hidden when the row is full. Edit or turn it off under Customize → Homepage: Sections.
-   - *Content* is the full description on the Services page.
-   - To change the order, use **Services → Change Order**. Drag the services, or use the Move up / Move down buttons, then click Save order. The Services list in the dashboard shows the same order as the website, and new services are added at the end.
-5. **Practice Info** (left admin menu, just below Dashboard): name, credentials, photo and its description, introduction (a visual editor with bold, italics, links, and lists), phone, email, address, map link, session format, hours, fees, insurance, and license. **Insurance** accepts HTML links plus bold/italics (e.g. a link to Headway or a payer list); line breaks are kept and other HTML is stripped. Tick **"Don't show my email address on the website"** to keep the email private: it's removed from the footer and Contact page, but contact form messages are still sent to it. Each field has an example and a line of help text. The same screen is linked from the "Edit Practice Info" item in the admin toolbar on the live site, and from the "Update your website" box on the Dashboard.
-6. **Appearance → Customize** (design and homepage wording):
-   - *Site Identity*: site title, logo, site icon
-   - *Colors*: page background plus 9 theme colors (primary, secondary, body text, headings, alternate sections, header, cards/forms, footer, hero overlay) and the hero overlay strength
-   - *Background Image*: optional site-wide background image
-   - *Practice Theme Options →* Hero, Homepage Sections, Crisis & Safety, Footer, Page Links
-   - *Footer*: the website credit, a small centered line at the very bottom of every page ("Developed & maintained by Russ Teicheira ↗"). You can turn it off, and change the wording, name, and link (it opens in a new tab). Blank wording falls back to "Developed & maintained by"; a blank name hides the line.
-   - Under *Page Links*, choose your About, Services, and Contact pages. The buttons and links throughout the site use these.
-7. **Appearance → Menus:** assign *Primary Menu*, *Footer Quick Links*, and *Footer Legal Links*. The legal menu falls back to your designated Privacy Policy page if left empty.
+### Conventions
 
-## Editable images
+- **Compatibility:** code must run on PHP 7.4.
+- **Naming:** functions and hooks start with `annefpugh_`. The text domain is `annefpugh`.
+- **Version:** set it in `style.css` only; the code reads it from there.
+- **Settings:** every Customizer default is in `annefpugh_defaults()` in `inc/template-functions.php`. Read a setting with `annefpugh_mod()`. For safety wording that must never be blank, use `annefpugh_required_text()`.
+- **Colors:** use the custom properties at the top of `assets/css/main.css`. `inc/custom-css.php` sets them from the Customizer and checks their contrast.
+- **Site Guard:** the folder is identical in every theme that uses it. Change it in its own repository, then copy it here. To add a form, follow "Adding a form" in its README.
 
-| Image | Where to change it |
-|---|---|
-| Logo | Customize → Site Identity |
-| Site background | Customize → Background Image |
-| Homepage hero | Customize → Practice Theme Options → Homepage: Hero |
-| Therapist photo (and its description) | Practice Info |
-| Service images | Services → edit service → Featured image |
-| Interior page banners | Edit page → Featured image (shown behind the page title) |
+## License
 
-## Accessibility
+Theme licensed under [GNU General Public License v3](LICENSE).
+Site Guard is licensed under GNU General Public License v3.
 
-- Skip link, landmark regions, one `h1` per page, labeled `nav`/`section` regions.
-- Keyboard-operable mobile menu (`aria-expanded`, Escape closes it and returns focus to the toggle). It also closes when a menu link is followed (so same-page links don't leave it covering the section) or on a click outside it.
-- Visible focus outlines everywhere, at least 3:1 against whatever background they're on (footer and crisis bar included); form field borders 3.9:1; touch targets of at least 44px.
-- **Automatic contrast:** pick any colors. For each area (page, alternate sections, header, cards/forms, footer), the theme checks every text, heading, link, and focus-ring color against that area's background and darkens or lightens it, keeping the hue, until it meets WCAG AA (4.5:1 for text, 3:1 for focus rings). Button, footer, and hero text are set to white or near-black. Tested against deliberately bad combinations: all 15 pairings pass every time.
-- Keep the hero overlay at 40% or higher when using a photo.
-- `prefers-reduced-motion` is respected.
-- Form fields have visible labels, `autocomplete` hints, and required-field markers; status messages are announced.
-
-## Safety & privacy
-
-- The footer on every page shows a crisis notice: 988 (Suicide & Crisis Lifeline), 911, and Crisis Text Line (text HOME to 741741), plus a note that the site isn't monitored for emergencies. It can't be turned off.
-- An optional slim 988/911 bar can be shown above the header (on by default).
-- All crisis wording is editable under Customize → Practice Theme Options → Crisis & Safety: the top bar, the footer heading, the footer resources (one per line; may include HTML links like `<a href="https://988lifeline.org">988lifeline.org</a>` plus bold/italics, and everything else is stripped), the footer note, and the contact form's safety note. Phone numbers typed there (988, 911, 741741, or full numbers like (555) 123-4567) become tap-to-call or tap-to-text links automatically. A field left blank shows the default wording, so crisis information can't be emptied out by accident.
-- Two forms share one template (`template-parts/contact-form.php`) and one handler: the full form on the Contact page (name, email, optional phone, message), and a short call-back form in the homepage/Services "Ready to take the first step?" section (name, phone, what they're looking for). That section's button text and an optional **Call-back button link** are under Customize → Homepage: Sections. If a link is set (e.g. an online booking page), the button opens it in a new tab instead of showing the form. Both send to the email under **Practice Info**, falling back to the site admin email if none is set.
-- **Spam protection and hardening come from Site Guard** (`inc/site-guard/`, see *Site Guard* below): both forms get a honeypot, a signed timestamp, a rate limit (5 per visitor per 10 minutes) and a link check (more than 2 links: delivered with **[Possible spam]** in the subject). Optional Cloudflare Turnstile or Google reCAPTCHA is under **Settings → Spam Protection**; if the check can't run, the message is still delivered with **[Unverified]** in the subject.
-- **After an error, the visitor's text is put back in the form** (`assets/js/contact-form.js`). It's kept only in that browser tab and removed once the message is sent, when the tab closes, or the next time the form loads after 30 minutes.
-- Password-protected services aren't shown on the website. They stay in Services → Change Order, marked as protected.
-- Field lengths are enforced on the server, and failed emails are logged to the PHP error log.
-- The contact forms ask visitors not to send sensitive health details. It sends via `wp_mail()` and stores nothing in the database. It's not a HIPAA-compliant intake — use a proper client portal for that.
-- No external fonts or scripts are loaded, so visitors' data isn't sent to third parties. The one exception is Turnstile or reCAPTCHA, if you turn it on (see above).
-- **Comments are off everywhere**, and pingbacks and trackbacks too (Site Guard). Logged-in users keep the REST route the block editor's Notes use.
-- WordPress 7.2's `/random/` address (which jumps to a random post) returns 404, because there are no posts.
-
-## Site Guard
-
-`inc/site-guard/` is shared, unchanged, with the other themes; its own [README](inc/site-guard/README.md) documents everything it does. **Don't edit those files here:** change them once and copy the folder to every theme. This theme's settings are in `functions.php`:
-
-```php
-add_theme_support( 'site-guard', array(
-	'blog'          => false,                       // category/tag/date archives 404, feeds → home
-	'comments'      => false,                       // comments closed everywhere
-	// 'registration' is left at its default (false): nobody can sign up for an account
-	'legacy_option' => 'annefpugh_spam_protection', // keys saved before Site Guard are copied over once
-) );
-```
-
-- **Spam protection** on both contact forms, the login and password-reset forms, and page passwords. Locked out? Add `define( 'SITE_GUARD_SPAM_PROTECTION_OFF', true );` to `wp-config.php`.
-- **No sign-ups:** account registration stays off, whatever Settings → General says.
-- **Hardening:** XML-RPC off, pingbacks and trackbacks off, application passwords off, usernames private (author pages 404), security headers (X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS on HTTPS), no WordPress version in the page.
-- **Site search** is on: **Settings → Reading → Site search**. Results use `search.php`. Turning it off makes searches 404 and hides search boxes.
-- **Behind Cloudflare,** the visitor's real IP is detected automatically for rate limits.
-- **With Wordfence active,** log-in security is left to Wordfence; the contact forms stay protected.
-- **Adding a form:** follow "Adding a form" in the Site Guard README.
-- **The honeypot and captcha styles** are in `assets/css/main.css` (`.site-guard-hp`, `.site-guard-captcha`).
-
-## Cloudflare security headers (live site)
-
-WP-Optimize's saved pages don't get the headers the theme sends, so a Cloudflare **Transform Rule** sets them on every public page (Rules → Transform Rules → Modify Response Header → "Security headers for HTML pages", added 2026-12-23). It skips `/wp-admin/` and `/wp-login.php`, where plugins may load other things.
-
-- **Filter:** `http.response.content_type.media_type eq "text/html" and not starts_with(http.request.uri.path, "/wp-admin/") and http.request.uri.path ne "/wp-login.php"`
-- **Headers,** each with **Set static** (not Add, which sends a second copy): `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, and this `Content-Security-Policy`:
-
-  ```
-  default-src 'self'; script-src 'self' 'unsafe-inline' https://app.termly.io https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://s.w.org; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://app.termly.io https://us.consent.api.termly.io https://static.cloudflareinsights.com https://cloudflareinsights.com; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
-  ```
-
-**Before adding anything from another site** (a map, video, booking widget, outside font or analytics), add its address to the policy, or browsers will block it. Ordinary links are not affected. The policy allows Termly (cookie banner), Cloudflare Turnstile and Cloudflare Insights.
+Developed by [Russ Teicheira](https://russteicheira.net).
