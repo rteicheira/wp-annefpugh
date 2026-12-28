@@ -1,4 +1,4 @@
-# Single Provider Therapy — WordPress theme
+# Single Provider Therapy - A WordPress theme
 
 >[!IMPORTANT]
 > **I do not currently plan to publish this theme to the official WordPress theme repository.** If you find it there, it wasn't published by me.
@@ -68,7 +68,7 @@ Send a test message before launch. The forms use WordPress's own mail function, 
 Choose a template in the page editor's **Template** setting.
 
 | Page | Template | What it shows |
-|---|---|---|
+| --- | --- | --- |
 | Home | Automatic | Hero, meet the therapist, services, practice details, closing call to action |
 | About | Default | Full bio, approach, and credentials |
 | Services | **Services** | Your introduction, then every service with its image and full description |
@@ -122,7 +122,7 @@ The forms ask visitors not to send sensitive health details, because **they aren
 <summary><strong>Appearance → Customize</strong></summary>
 
 | Section | What it controls |
-|---|---|
+| --- | --- |
 | Site Identity | Site title, logo, and site icon |
 | Colors | Page background, nine theme colors, and the hero overlay strength |
 | Background Image | Optional background for the whole site |
@@ -140,7 +140,7 @@ The forms ask visitors not to send sensitive health details, because **they aren
 <summary><strong>Images</strong></summary>
 
 | Image | Where to change it |
-|---|---|
+| --- | --- |
 | Logo | Customize → Site Identity |
 | Site background | Customize → Background Image |
 | Homepage hero | Customize → Practice Theme Options → Homepage: Hero |
@@ -192,7 +192,7 @@ WP-Optimize's saved pages don't get the headers the theme sends, so a Cloudflare
 - **Filter:** `http.response.content_type.media_type eq "text/html" and not starts_with(http.request.uri.path, "/wp-admin/") and http.request.uri.path ne "/wp-login.php"`
 - **Headers,** each with **Set static** (not Add, which sends a second copy): `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, and this `Content-Security-Policy`:
 
-  ```
+  ```text
   default-src 'self'; script-src 'self' 'unsafe-inline' https://app.termly.io https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://s.w.org; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://app.termly.io https://us.consent.api.termly.io https://static.cloudflareinsights.com https://cloudflareinsights.com; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
   ```
 
