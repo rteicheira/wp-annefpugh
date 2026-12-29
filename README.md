@@ -210,6 +210,7 @@ Edit the PHP, CSS, and JavaScript files directly; nothing needs compiling.
 ```text
 style.css                     Theme header (version, requirements, Tested up to)
 LICENSE                       GPL v3
+composer.json / composer.lock List Site Guard so GitHub can track it (nothing to install)
 functions.php                 Site Guard settings, loads inc/*
 header.php / footer.php       Site shell (skip link, crisis bar, nav / crisis notice, practice info, links)
 front-page.php                Homepage (template parts only, no post loop)
@@ -256,6 +257,18 @@ screenshot.png                Appearance → Themes thumbnail
 - **Settings:** every Customizer default is in `annefpugh_defaults()` in `inc/template-functions.php`. Read a setting with `annefpugh_mod()`. For safety wording that must never be blank, use `annefpugh_required_text()`.
 - **Colors:** use the custom properties at the top of `assets/css/main.css`. `inc/custom-css.php` sets them from the Customizer and checks their contrast.
 - **Site Guard:** the folder is identical in every theme that uses it. Change it in its own repository, then copy it here. To add a form, follow "Adding a form" in its README.
+
+### Updating Site Guard
+
+[Site Guard](https://github.com/rteicheira/wp-site-guard) is bundled in `inc/site-guard/`, so the theme works without installing anything. `composer.json` and `composer.lock` only tell GitHub which version that is.
+
+1. Copy the new version into `inc/site-guard/`.
+2. In `composer.json`, change the version in all three places: `version`, the download `url`, and `require`. The release tag must already be on GitHub.
+3. Update `composer.lock` by running this in the theme folder:
+
+   ```bash
+   docker run --rm -u "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp/composer -v "$PWD":/app composer:2 composer update --no-install
+   ```
 
 ## License
 
