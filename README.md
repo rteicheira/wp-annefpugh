@@ -59,7 +59,7 @@ It's hand-built, with no page builder, no required plugins, and no outside fonts
 5. **Services:** add one entry for each service.
 6. **Appearance → Customize:** set the logo, colors, hero, and crisis information. Under **Practice Theme Options → Page Links,** choose your About, Services, and Contact pages, because buttons across the site use them.
 7. **Appearance → Menus:** create menus and assign them to Primary Menu, Footer Quick Links, and Footer Legal Links.
-8. **Settings → Spam Protection** (optional): add Cloudflare Turnstile or Google reCAPTCHA keys.
+8. **Settings → Site Guard** (optional): add Cloudflare Turnstile or Google reCAPTCHA keys.
 
 Send a test message before launch. The forms use WordPress's own mail function, so the server must be able to send email.
 
@@ -262,7 +262,7 @@ screenshot.png                Appearance → Themes thumbnail
 
 [Site Guard](https://github.com/rteicheira/wp-site-guard) is bundled in `inc/site-guard/`, so the theme works without installing anything. `composer.json` and `composer.lock` only tell GitHub which version that is.
 
-1. Copy the new version into `inc/site-guard/`.
+1. Copy the new version into `inc/site-guard/`, and change the version number in `inc/site-guard/README.md`.
 2. In `composer.json`, change the version in all three places: `version`, the download `url`, and `require`. The release tag must already be on GitHub.
 3. Update `composer.lock` by running this in the theme folder:
 
